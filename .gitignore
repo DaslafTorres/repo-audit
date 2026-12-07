@@ -1,0 +1,31 @@
+# python
+__pycache__/
+*.py[cod]
+.venv/
+dist/
+build/
+*.egg-info/
+
+# tooling
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# local state
+.env
+.env.local
+traces/
+snapshots/
+work/
+*.log
+
+# local planning notes (not part of the published repository)
+compact.md
+proyecto-2-agente.md
+
+# os / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
