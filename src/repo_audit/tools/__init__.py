@@ -7,7 +7,7 @@ from typing import Any
 from ..errors import RepoAuditError
 from ..models import ToolResult
 from ..snapshot import Snapshot
-from .base import TOOL_SPECS, fail, ok
+from .base import TOOL_SCHEMAS, TOOL_SPECS, fail, ok
 from .file_metadata import file_metadata
 from .git_info import git_info
 from .list_tree import list_tree
@@ -16,6 +16,7 @@ from .search import search
 from .submit_findings import submit_findings
 
 __all__ = [
+    "TOOL_SCHEMAS",
     "TOOL_SPECS",
     "file_metadata",
     "git_info",

@@ -16,6 +16,30 @@ MAX_TOOL_CALLS = 8
 MAX_PROMPT_TOKENS = 12_000
 MAX_CONTEXT_TOKENS = 1_800
 MAX_WALL_SECONDS = 120
+MAX_MODEL_CALLS = 10
+
+# --- model -------------------------------------------------------------------
+# Llama 3.1/3.3 are enterprise-only on Groq now: the free plan exposes the
+# gpt-oss and qwen models. M0 verified native tool calls on all three.
+DEFAULT_MODEL = "openai/gpt-oss-120b"
+FALLBACK_MODELS = ("openai/gpt-oss-20b", "qwen/qwen3.8-27b")
+
+# --- prompt compaction -------------------------------------------------------
+MAX_RECENT_TOOL_RESULTS = 3
+MAX_PROMPT_TOOL_CHARS = 400
+MAX_CANDIDATES_IN_PROMPT = 20
+MAX_CANDIDATE_DETAILS = 8
+# The token estimate is approximate (chars / 4). The API's usage is the final
+# authority; this small margin plus a reserve keeps the cumulative cap honest.
+TOKEN_ESTIMATE_MARGIN = 1.02
+PROMPT_TOKEN_RESERVE = 128
+# Measured on openai/gpt-oss-120b with the exact TOOL_SCHEMAS: 602 prompt
+# tokens for a 72-token message plus tools, i.e. ~530 tokens of tool schemas.
+# Re-measure with scripts/check_groq.py if TOOL_SPECS changes materially.
+TOOL_SCHEMA_TOKENS = 560
+
+# --- traces ------------------------------------------------------------------
+MAX_TRACE_TEXT_CHARS = 4_000
 
 # --- tool output limits ------------------------------------------------------
 MAX_READ_LINES = 200
@@ -45,3 +69,4 @@ class Budget:
     max_prompt_tokens: int = MAX_PROMPT_TOKENS
     max_context_tokens: int = MAX_CONTEXT_TOKENS
     max_wall_seconds: int = MAX_WALL_SECONDS
+    max_model_calls: int = MAX_MODEL_CALLS

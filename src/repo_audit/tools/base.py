@@ -154,3 +154,6 @@ TOOL_SPECS: list[dict[str, Any]] = [
         },
     },
 ]
+
+# The wire format the chat-completions API expects.
+TOOL_SCHEMAS = [{"type": "function", "function": spec} for spec in TOOL_SPECS]

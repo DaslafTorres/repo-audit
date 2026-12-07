@@ -15,7 +15,7 @@ htmlcov/
 # local state
 .env
 .env.local
-traces/
+runs/
 snapshots/
 work/
 *.log

@@ -11,8 +11,8 @@ with verifiable evidence, hard budgets and a full trace.
 This is the same principle as a citation contract in a RAG system, applied to code
 review: the model may not assert anything it cannot point at.
 
-**Status:** day 2 of 7 — eight deterministic scanners, evidence contract, CLI.
-The agent loop, UI and benchmark are in progress.
+**Status:** day 3 of 7 — the bounded agent loop, budget enforcement and JSONL traces.
+The web API/UI, replay and benchmark are in progress.
 
 ---
 
@@ -32,12 +32,36 @@ orchestration discipline, not breadth.
 
 1. **Plan.** A public GitHub URL is cloned shallowly (`--depth 1`, no submodules, hooks
    stripped) into a temporary directory and indexed under size limits. The estimated
-   scope is shown and the run waits for approval.
+   scope is shown; the web flow will pause for approval on day 4, while the CLI runs
+   end-to-end.
 2. **Investigate.** Deterministic scanners emit candidates. The agent reads files,
    searches for context and decides what to confirm. It cannot invent evidence.
 3. **Report.** Every finding is validated server-side against the snapshot before it
    exists. Secrets are redacted in the report and the trace. If the budget runs out, the
    report is delivered and labelled partial.
+
+## Agent loop
+
+The loop is a small state machine, not a framework. Before every model call and every
+tool call it checks four hard limits; when one is exhausted it emits a partial report
+instead of an exception. The stop reason is always published: `completed`,
+`tool_calls_exhausted`, `prompt_tokens_exhausted`, `wall_clock_exhausted`,
+`context_exceeded`, `model_error` or `max_model_calls`.
+
+History is compacted on every turn: a stable system prompt, a digest of the scanner
+candidates and progress, and at most the last three tool results. Older results are
+dropped whole, so an assistant tool call never loses its matching tool result. That is
+what keeps eight calls under 12k prompt tokens. Token counts are estimated with a
+conservative chars/4 rule before each call and reconciled with the provider's `usage`
+after it.
+
+`submit_findings` is terminal. The model investigates, submits every confirmed finding in
+one call, and the loop stops. If it finds nothing, it answers with text and no tool calls.
+That saves the extra final call and keeps the run inside the published budget.
+
+Each run writes a JSONL trace: `run_start`, `scan`, `model_request`, `model_response`,
+`tool_call`, `compaction`, `model_error`, `run_end`. Every string is redacted before it is
+written. The public replay will be built from these traces, with no model calls.
 
 ## Tools
 
@@ -104,12 +128,18 @@ a visitor actually sees.
 
 | Limit | Value | Rationale |
 |---|---|---|
+| Model | `openai/gpt-oss-120b` | free plan; M0 verified native tool calls |
 | Tool calls | 8 | every step resends history; the token budget binds first |
-| Prompt tokens | 12,000 cumulative | fits the free tier's tokens-per-minute |
+| Prompt tokens | 12,000 cumulative | 90 s at 8k TPM; the wall clock includes latency |
 | Context per call | 1,800 tokens | forces history compaction instead of growth |
 | Wall clock | 120 s | 12k tokens at 8k TPM plus latency |
 | Repository | 20 MB, 2,000 files | keeps cloning and scanning bounded |
 | API cost | $0 | free tier only; no card is attached |
+
+The six tool schemas cost about 560 prompt tokens; the per-call estimate includes them.
+Groq's free plan no longer exposes Llama 3.1/3.3 (they are enterprise-only), so the model
+choice is the free `gpt-oss-120b`, with `gpt-oss-20b` and `qwen3.8-27b` as fallbacks. All
+three returned native tool calls during M0.
 
 ## Access model
 
@@ -132,10 +162,13 @@ evidence validation.
 
 ```bash
 uv sync
+cp .env.example .env                                      # fill GROQ_API_KEY
 uv run pytest
-uv run repo-audit scan .                                  # local git repo, committed files only
+uv run repo-audit scan .                                  # deterministic, no model, no key
 uv run repo-audit scan https://github.com/owner/repo      # shallow clone, bounded
 uv run repo-audit scan . --json                           # machine-readable, with invalid_evidence
+uv run repo-audit audit .                                 # bounded LLM audit, writes a trace
+uv run repo-audit audit . --json                          # report as JSON
 uv run uvicorn repo_audit.main:app --reload
 ```
 
@@ -153,15 +186,18 @@ src/repo_audit/
   evidence.py    server-side validation and secret redaction
   clone.py       shallow clone, allowlisted to github.com
   scanners/      eight deterministic scanners returning candidates and checks
-  cli.py         repo-audit scan <path-or-url> [--json]
+  agent/         loop, budget, compaction, Groq client, report and JSONL trace
+  cli.py         repo-audit scan|audit <path-or-url> [--json]
   tools/         the six read-only tools plus the dispatcher
+traces/          curated real traces, used by the public replay
+scripts/         manual diagnostics (Groq M0 check)
 tests/           generated fixtures, no committed .git directories
 ```
 
 ## Roadmap
 
 - Day 2: eight deterministic scanners and their evidence format. **Done.**
-- Day 3: agent loop, budget enforcement, JSONL traces.
+- Day 3: agent loop, budget enforcement, JSONL traces. **Done.**
 - Day 4: SSE timeline, approval UI, public replay, invitation codes.
 - Day 5: benchmark (20 seeded, 5 clean, 5 real) and first metrics.
 - Day 6: tuning, Modal deploy, README with real numbers, GIF.
