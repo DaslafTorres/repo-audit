@@ -72,3 +72,123 @@ def init_git_repo(root: Path) -> None:
     )
     _git(root, "add", "-A")
     _git(root, "commit", "--no-gpg-sign", "-m", "fixture")
+
+
+MIT_LICENSE = (
+    "MIT License\n\n"
+    "Copyright (c) 2026 Daslaf Torres\n\n"
+    "Permission is hereby granted, free of charge, to any person obtaining a copy\n"
+    'of this software and associated documentation files (the "Software"), to deal\n'
+    "in the Software without restriction.\n"
+)
+
+GPL_LICENSE = (
+    "GNU GENERAL PUBLIC LICENSE\n"
+    "Version 3, 29 June 2007\n\n"
+    "This program is free software: you can redistribute it and/or modify it\n"
+    "under the terms of the GNU General Public License.\n"
+)
+
+CLEAN_PYPROJECT = """\
+[project]
+name = "clean-fixture"
+version = "0.1.0"
+license = { text = "MIT" }
+dependencies = [
+  "pydantic==2.14.4",
+]
+
+[dependency-groups]
+dev = ["pytest==9.2.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+"""
+
+CLEAN_DOCKERFILE = """\
+FROM python:3.12-slim@sha256:0000000000000000000000000000000000000000000000000000000000000000
+WORKDIR /app
+COPY src ./src
+RUN pip install --no-cache-dir .
+USER app
+HEALTHCHECK --interval=30s CMD python -c "print('ok')"
+CMD ["python", "-m", "app"]
+"""
+
+CLEAN_CI = """\
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+      - run: pytest
+"""
+
+CLEAN_GITIGNORE = ".env\n.env.*\n!.env.example\n.venv/\n__pycache__/\n"
+
+DIRTY_PYPROJECT = """\
+[project]
+name = "dirty-fixture"
+version = "0.1.0"
+license = { text = "MIT" }
+dependencies = [
+  "requests>=2.0",
+]
+"""
+
+DIRTY_DOCKERFILE = """\
+FROM python:3.12-slim
+COPY . .
+CMD ["python", "-m", "app"]
+"""
+
+DIRTY_CI = """\
+name: ci
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: echo hello
+"""
+
+
+def build_clean_repo(root: Path) -> Path:
+    """A repository that should produce zero candidates."""
+    root.mkdir(parents=True, exist_ok=True)
+    write_file(root, "README.md", "# clean fixture\n\nA repository with no findings.\n")
+    write_file(root, "LICENSE", MIT_LICENSE)
+    write_file(root, "pyproject.toml", CLEAN_PYPROJECT)
+    write_file(root, "uv.lock", "version = 1\n")
+    write_file(root, "src/app.py", "def main():\n    return 1\n")
+    write_file(
+        root,
+        "tests/test_app.py",
+        "from src.app import main\n\ndef test_main():\n    assert main() == 1\n",
+    )
+    write_file(root, ".gitignore", CLEAN_GITIGNORE)
+    write_file(root, ".dockerignore", ".git\n.venv\n.env\n")
+    write_file(root, "Dockerfile", CLEAN_DOCKERFILE)
+    write_file(root, ".github/workflows/ci.yml", CLEAN_CI)
+    return root
+
+
+def build_dirty_repo(root: Path) -> Path:
+    """A repository that trips every scanner at least once."""
+    root.mkdir(parents=True, exist_ok=True)
+    write_file(root, "README.md", "# dirty fixture\n")
+    write_file(root, "config.py", 'AWS_ACCESS_KEY = "AKIAQWERTYUIOPASDFGH"\n')
+    write_file(root, ".env", "SECRET_KEY=9f8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c\n")
+    write_file(root, "pyproject.toml", DIRTY_PYPROJECT)
+    write_file(root, "LICENSE", GPL_LICENSE)
+    write_file(root, "Dockerfile", DIRTY_DOCKERFILE)
+    write_file(root, ".github/workflows/ci.yml", DIRTY_CI)
+    write_file(root, "src/app.py", "def main():\n    return 1\n")
+    write_file(root, ".pytest_cache/v/cache/nodeids", "[]\n")
+    return root

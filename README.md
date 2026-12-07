@@ -11,8 +11,8 @@ with verifiable evidence, hard budgets and a full trace.
 This is the same principle as a citation contract in a RAG system, applied to code
 review: the model may not assert anything it cannot point at.
 
-**Status:** day 1 of 7 — tools, evidence contract, clone limits and tests.
-The agent loop, scanners, UI and benchmark are in progress.
+**Status:** day 2 of 7 — eight deterministic scanners, evidence contract, CLI.
+The agent loop, UI and benchmark are in progress.
 
 ---
 
@@ -66,6 +66,37 @@ A finding is accepted only when all of these hold:
 The rate of findings rejected by the validator is published, including when it is not
 zero.
 
+## Scanners
+
+Breadth is free, so deterministic scanners do it. They never decide: each one returns
+`Candidate` objects whose path, line range and snippet already exist in the snapshot, plus
+`Check` objects recording what passed. The model triages candidates; the server still
+validates whatever it accepts.
+
+| Scanner | Looks for |
+|---|---|
+| `secrets` | known token formats, private keys, high-entropy assignments |
+| `ci` | workflow presence, `pull_request` trigger, test step, pinned and current actions |
+| `tests` | source without tests, tests without a command, suspiciously low ratio |
+| `lockfile` | a manifest with no lock, an orphan lock |
+| `docker` | base image digest, non-root user, healthcheck, `.dockerignore`, `COPY . .` |
+| `license` | missing license, missing declaration, file/manifest mismatch |
+| `hygiene` | committed `.env`, missing `.gitignore`/README, generated dirs, large files |
+| `dependencies` | unbounded ranges, unpinned requirements, git/URL dependencies |
+
+Precision decisions worth knowing:
+
+- A lockfile makes ranges reproducible, so `dependencies` only reports them when nothing
+  pins them.
+- `secrets` skips test and fixture directories. Synthetic tokens in tests are the classic
+  false positive that turns a secret scanner into noise; the tradeoff is documented, not
+  hidden.
+- Absence findings cite a real file and line (usually the README or manifest) so they can
+  satisfy the same evidence contract as everything else.
+- A contract test asserts that **every** candidate from **every** scanner, on both the
+  clean and the dirty fixture, passes `check_evidence()`. A scanner may be wrong about
+  what matters; it may never emit unverifiable evidence.
+
 ## Budgets
 
 One profile, used by both the demo and the benchmark, so published numbers describe what
@@ -93,16 +124,24 @@ findings — for example the base image in the `Dockerfile` is not pinned by dig
 the workflow actions use floating major tags. A tool that only reports other people's
 problems is not credible.
 
+Current output for this repository: **3 candidates** (one medium, two low) and **18 of 20
+checks passing**. The two failures are the intended ones above. No candidate fails
+evidence validation.
+
 ## Quickstart
 
 ```bash
 uv sync
 uv run pytest
+uv run repo-audit scan .                                  # local git repo, committed files only
+uv run repo-audit scan https://github.com/owner/repo      # shallow clone, bounded
+uv run repo-audit scan . --json                           # machine-readable, with invalid_evidence
 uv run uvicorn repo_audit.main:app --reload
 ```
 
-`GET /health` returns the service status. `GET /` describes the budgets and the access
-model.
+Local scans index only files tracked by git, so `.venv/` and caches never count against
+the repository limits. `GET /health` returns the service status. `GET /` describes the
+budgets and the access model.
 
 ## Layout
 
@@ -113,13 +152,15 @@ src/repo_audit/
   snapshot.py    read-only view of a clone; rejects anything outside the root
   evidence.py    server-side validation and secret redaction
   clone.py       shallow clone, allowlisted to github.com
+  scanners/      eight deterministic scanners returning candidates and checks
+  cli.py         repo-audit scan <path-or-url> [--json]
   tools/         the six read-only tools plus the dispatcher
 tests/           generated fixtures, no committed .git directories
 ```
 
 ## Roadmap
 
-- Day 2: eight deterministic scanners and their evidence format.
+- Day 2: eight deterministic scanners and their evidence format. **Done.**
 - Day 3: agent loop, budget enforcement, JSONL traces.
 - Day 4: SSE timeline, approval UI, public replay, invitation codes.
 - Day 5: benchmark (20 seeded, 5 clean, 5 real) and first metrics.

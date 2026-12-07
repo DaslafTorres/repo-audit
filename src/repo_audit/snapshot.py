@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import os
+import subprocess
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -17,6 +18,7 @@ from .errors import BinaryFileError, FileTooLargeError, PathEscapeError, Snapsho
 
 BINARY_SNIFF_BYTES = 8192
 SKIP_DIRS = frozenset({".git"})
+GIT_TIMEOUT_SECONDS = 15
 
 
 @dataclass(frozen=True)
@@ -34,13 +36,20 @@ class Snapshot:
         *,
         max_files: int = MAX_REPO_FILES,
         max_bytes: int = MAX_REPO_BYTES,
+        tracked_only: bool = False,
     ) -> None:
         self.root = Path(root).resolve()
         if not self.root.is_dir():
             raise SnapshotLimitError(f"snapshot root is not a directory: {root}")
         self.max_files = max_files
         self.max_bytes = max_bytes
+        self.tracked_only = tracked_only
         self._files: dict[str, FileEntry] = {}
+        self._tracked: set[str] | None = None
+        self._tracked_loaded = False
+        if tracked_only:
+            self._tracked = self._read_git_tracked()
+            self._tracked_loaded = True
         self._index()
 
     # -- indexing ---------------------------------------------------------
@@ -50,30 +59,40 @@ class Snapshot:
         count = 0
         entries: list[FileEntry] = []
 
-        for dirpath, dirnames, filenames in os.walk(self.root, followlinks=False):
-            dirnames[:] = sorted(d for d in dirnames if d not in SKIP_DIRS)
-            for name in sorted(filenames):
-                full = Path(dirpath) / name
-                try:
-                    stat = full.lstat()
-                except OSError:
-                    continue
-                if not full.is_file() and not full.is_symlink():
-                    continue
-                rel = full.relative_to(self.root).as_posix()
-                count += 1
-                total_bytes += stat.st_size
-                if count > self.max_files:
-                    raise SnapshotLimitError(
-                        f"repository has more than {self.max_files} files; "
-                        "audit rejected to keep the run bounded"
-                    )
-                if total_bytes > self.max_bytes:
-                    raise SnapshotLimitError(
-                        f"repository is larger than {self.max_bytes} bytes; "
-                        "audit rejected to keep the run bounded"
-                    )
-                entries.append(FileEntry(path=rel, size=stat.st_size))
+        # Local scans index only committed files so .venv/ and caches never
+        # count against the limits. Clones have no ignored artifacts, so they
+        # index the whole tree.
+        tracked = self._tracked if self.tracked_only else None
+        if tracked is not None:
+            candidates = [(self.root / path, path) for path in sorted(tracked)]
+        else:
+            candidates = []
+            for dirpath, dirnames, filenames in os.walk(self.root, followlinks=False):
+                dirnames[:] = sorted(d for d in dirnames if d not in SKIP_DIRS)
+                for name in sorted(filenames):
+                    full = Path(dirpath) / name
+                    candidates.append((full, full.relative_to(self.root).as_posix()))
+
+        for full, rel in candidates:
+            try:
+                stat = full.lstat()
+            except OSError:
+                continue
+            if not full.is_file() and not full.is_symlink():
+                continue
+            count += 1
+            total_bytes += stat.st_size
+            if count > self.max_files:
+                raise SnapshotLimitError(
+                    f"repository has more than {self.max_files} files; "
+                    "audit rejected to keep the run bounded"
+                )
+            if total_bytes > self.max_bytes:
+                raise SnapshotLimitError(
+                    f"repository is larger than {self.max_bytes} bytes; "
+                    "audit rejected to keep the run bounded"
+                )
+            entries.append(FileEntry(path=rel, size=stat.st_size))
 
         entries.sort(key=lambda entry: entry.path)
         self._files = {entry.path: entry for entry in entries}
@@ -83,6 +102,52 @@ class Snapshot:
     @property
     def files(self) -> list[FileEntry]:
         return list(self._files.values())
+
+    def git_tracked_paths(self) -> set[str] | None:
+        """Paths tracked by git, or ``None`` when the snapshot is not a repository.
+
+        Scanners prefer this over the filesystem: a local clone has ignored
+        artifacts on disk (``.venv/``, ``__pycache__/``) that are not committed
+        and must not be reported as hygiene problems.
+        """
+        if not self._tracked_loaded:
+            self._tracked = self._read_git_tracked()
+            self._tracked_loaded = True
+        return self._tracked
+
+    def _read_git_tracked(self) -> set[str] | None:
+        env = {**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_ASKPASS": ""}
+        try:
+            process = subprocess.run(
+                [
+                    "git",
+                    "-C",
+                    str(self.root),
+                    "-c",
+                    "safe.directory=*",
+                    "ls-files",
+                    "-z",
+                ],
+                capture_output=True,
+                timeout=GIT_TIMEOUT_SECONDS,
+                env=env,
+                check=False,
+            )
+        except (OSError, subprocess.TimeoutExpired):
+            return None
+
+        if process.returncode != 0:
+            return None
+
+        raw = process.stdout.decode("utf-8", errors="replace")
+        return {path for path in raw.split("\0") if path}
+
+    def committed_files(self) -> list[FileEntry]:
+        """Files that are actually versioned, falling back to the whole tree."""
+        tracked = self.git_tracked_paths()
+        if tracked is None:
+            return self.files
+        return [entry for entry in self.files if entry.path in tracked]
 
     def get(self, path: str) -> FileEntry | None:
         return self._files.get(self._normalize(path))
