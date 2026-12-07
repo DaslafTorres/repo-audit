@@ -14,7 +14,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       # TODO: pin third-party actions by commit SHA before publishing.
-      - uses: astral-sh/setup-uv@v10
+      # setup-uv publishes exact versions only, not floating major tags.
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: true
       - run: uv sync --frozen
