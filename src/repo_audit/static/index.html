@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>repo-audit</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>repo-audit</h1>
+      <p class="thesis">The LLM judges, the code supplies the facts.</p>
+    </div>
+    <div class="badges">
+      <span id="mode-badge" class="badge badge-live">LIVE</span>
+      <span id="budget-badge" class="badge">8 tools · 12k tokens · 120 s</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Live audit</h2>
+      <p class="muted">
+        Read-only. Bounded. Invitation-only. The clone happens once and the run
+        waits for your approval before spending a single model token.
+      </p>
+      <form id="access-form" class="row" hidden>
+        <input id="code" name="code" placeholder="Invitation code" autocomplete="off" required>
+        <button type="submit">Unlock</button>
+      </form>
+      <div id="session" class="muted"></div>
+      <form id="audit-form" class="row" hidden>
+        <input id="url" name="url" type="url" placeholder="https://github.com/owner/repo" required>
+        <button type="submit">Plan</button>
+      </form>
+      <div id="scope" class="scope" hidden></div>
+      <div id="approval" class="row" hidden>
+        <button id="approve" class="primary">Approve and audit</button>
+        <button id="reject" class="ghost">Reject</button>
+      </div>
+      <p id="status" class="status"></p>
+    </section>
+
+    <section class="card">
+      <h2>Timeline</h2>
+      <div id="timeline" class="timeline"><p class="muted">No run yet.</p></div>
+      <div id="report" class="report" hidden></div>
+    </section>
+
+    <section class="card">
+      <h2>Recorded replays</h2>
+      <p class="muted">
+        Stored traces replayed with no model calls. Clearly labelled: this is
+        not a live audit.
+      </p>
+      <div id="replays" class="replays"></div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

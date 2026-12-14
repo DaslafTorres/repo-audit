@@ -8,10 +8,17 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-RUN useradd --create-home --uid 10001 app
+RUN useradd --create-home --uid 10001 app \
+    && mkdir -p /app/data /app/runs \
+    && chown -R app:app /app/data /app/runs
+
+ENV AUDIT_DB_PATH=/app/data/audit.db \
+    TRACE_DIR=/app/runs \
+    CURATED_TRACE_DIR=/app/traces
 
 COPY pyproject.toml uv.lock ./
 COPY src ./src
+COPY traces ./traces
 
 RUN pip install --no-cache-dir uv && uv pip install --system --no-cache .
 

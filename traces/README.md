@@ -25,5 +25,7 @@ redacted before it is written; the trace never contains a validated secret value
 
 ## Replaying
 
-Day 4 adds a reader that streams these events with `mode: "replay"` and no `GROQ_API_KEY`.
-The replay is labelled as recorded, never presented as a live audit.
+`GET /api/traces` lists these files and `GET /api/traces/{id}/events` streams one with
+`mode: "replay"` injected into `run_start` and `run_end.report`. The replay builds no model
+client, needs no `GROQ_API_KEY`, and is labelled as recorded in the UI, never presented as
+a live audit.

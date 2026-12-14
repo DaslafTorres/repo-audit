@@ -18,6 +18,7 @@ htmlcov/
 runs/
 snapshots/
 work/
+data/
 *.log
 
 # local planning notes (not part of the published repository)

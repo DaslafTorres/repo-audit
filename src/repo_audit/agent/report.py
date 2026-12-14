@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Literal
+
 from pydantic import BaseModel, ConfigDict, Field
 
 from ..models import Finding
@@ -44,6 +46,7 @@ class AuditReport(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     trace_id: str
+    mode: Literal["live", "replay"] = "live"
     source: str
     commit: str | None = None
     files: int

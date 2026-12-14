@@ -9,6 +9,7 @@ same limits, so the published numbers describe exactly what a visitor sees.
 
 from __future__ import annotations
 
+import os
 from dataclasses import dataclass
 
 # --- agent budget (free tier) ------------------------------------------------
@@ -70,3 +71,26 @@ class Budget:
     max_context_tokens: int = MAX_CONTEXT_TOKENS
     max_wall_seconds: int = MAX_WALL_SECONDS
     max_model_calls: int = MAX_MODEL_CALLS
+
+
+# --- web / access ------------------------------------------------------------
+# The SQLite file holds invite hashes, the usage log and the rate-limit counters.
+# On Modal it lives on a persistent Volume; locally it is gitignored.
+AUDIT_DB_PATH = os.environ.get("AUDIT_DB_PATH", "data/audit.db")
+TRACE_DIR = os.environ.get("TRACE_DIR", "runs")
+CURATED_TRACE_DIR = os.environ.get("CURATED_TRACE_DIR", "traces")
+COOKIE_NAME = "repo_audit_session"
+SESSION_TTL_SECONDS = 7 * 24 * 3600
+PLAN_TTL_SECONDS = 15 * 60
+APPROVAL_TIMEOUT_SECONDS = 10 * 60
+
+# The daily request bucket is the binding Groq limit (100 requests/day). Ten
+# audits at ~5 calls each fit; the extra model-call cap leaves room for retries.
+MAX_AUDITS_PER_IP_HOUR = 3
+MAX_AUDITS_PER_DAY = 10
+MAX_DAILY_MODEL_CALLS = 60
+MIN_MODEL_CALLS_PER_AUDIT = 3
+
+# Modal volume shared by the web app and the admin script.
+MODAL_VOLUME_NAME = "repo-audit-data"
+MODAL_MOUNT = "/data"

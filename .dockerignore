@@ -6,7 +6,11 @@ __pycache__
 .ruff_cache
 tests
 eval
-traces
+scripts
+deploy
+data
+runs
+dist
 snapshots
 work
 *.md
