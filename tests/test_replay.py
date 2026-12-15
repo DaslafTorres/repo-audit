@@ -10,7 +10,11 @@ from repo_audit.api import Settings
 from repo_audit.main import create_app
 
 ROOT = Path(__file__).resolve().parents[1]
-REAL_TRACE = next((ROOT / "traces").glob("*.jsonl"))
+# The self-audit trace is the one the public replay shows. The curated
+# directory also holds the benchmark traces, so the file is named explicitly
+# instead of taken from a glob.
+REAL_TRACE = ROOT / "traces" / "20261207T021322Z-repo-audit-e4500234b3.jsonl"
+BENCH_TRACES = sorted((ROOT / "traces").glob("*bench*.jsonl"))
 
 
 def _settings(tmp_path: Path) -> Settings:
@@ -151,3 +155,8 @@ def test_listing_publishes_a_non_zero_rejected_rate(tmp_path: Path) -> None:
     assert trace["submitted"] == 2
     assert trace["rejected"] == 1
     assert trace["rejected_rate"] == 0.5
+
+
+def test_the_six_benchmark_traces_are_published() -> None:
+    assert len(BENCH_TRACES) == 6
+    assert all(trace.stat().st_size > 0 for trace in BENCH_TRACES)
