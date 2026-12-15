@@ -1,0 +1,150 @@
+{
+  "ok": true,
+  "arm": "scanners",
+  "repo": "seed-14",
+  "kind": "seeded",
+  "source": "eval/_generated/seed-14",
+  "commit": "e496b63a0ccd34963a287cb9e3115c0204d2bd3f",
+  "files": 13,
+  "dataset_sha256": "fdcbb57582a985c61f8228d954661321f321444fa48ea0f425e712948846f4b7",
+  "ground_truth_sha256": "972deeb5bba2437b23b083d5a7e40ed695bca9cf4554577d682d6dd5bffe91fe",
+  "harness": {
+    "version": "day5-v1",
+    "model": "none",
+    "max_completion_tokens": 2048,
+    "max_retries": 2,
+    "max_model_calls": 0,
+    "pause_seconds": 0
+  },
+  "candidates": [
+    {
+      "rule": "docker.no_healthcheck",
+      "category": "docker",
+      "severity_hint": "low",
+      "title": "No HEALTHCHECK",
+      "path": "Dockerfile",
+      "line_start": 12,
+      "line_end": 12,
+      "snippet": "CMD [\"python\", \"-m\", \"app.main\"]",
+      "why": "Without a healthcheck the orchestrator cannot tell a hung process from a healthy one.",
+      "recommendation": "Add a HEALTHCHECK that hits a cheap local endpoint.",
+      "confidence": 1.0
+    },
+    {
+      "rule": "hygiene.large_file",
+      "category": "hygiene",
+      "severity_hint": "low",
+      "title": "Large file committed (1388 KB)",
+      "path": "data/export.csv",
+      "line_start": 1,
+      "line_end": 1,
+      "snippet": "id,payload,run_date",
+      "why": "Large binary or generated files bloat the repository and slow every clone.",
+      "recommendation": "Move the file to release artifacts or Git LFS, or remove it.",
+      "confidence": 0.8
+    }
+  ],
+  "checks": [
+    {
+      "rule": "secrets.none_committed",
+      "passed": true,
+      "detail": "no credential-shaped strings found"
+    },
+    {
+      "rule": "ci.workflow_present",
+      "passed": true,
+      "detail": "1 workflow file(s)"
+    },
+    {
+      "rule": "ci.runs_on_pr",
+      "passed": true,
+      "detail": "pull_request trigger present"
+    },
+    {
+      "rule": "ci.runs_tests",
+      "passed": true,
+      "detail": "test command found"
+    },
+    {
+      "rule": "ci.actions_pinned_by_sha",
+      "passed": true,
+      "detail": "0 action(s) use tags instead of SHAs"
+    },
+    {
+      "rule": "tests.present",
+      "passed": true,
+      "detail": "1 test file(s)"
+    },
+    {
+      "rule": "tests.command_declared",
+      "passed": true,
+      "detail": "test command found in a manifest"
+    },
+    {
+      "rule": "lockfile.pyproject.toml",
+      "passed": true,
+      "detail": "locked by uv.lock"
+    },
+    {
+      "rule": "docker.base_pinned",
+      "passed": true,
+      "detail": "1 FROM instruction(s) inspected"
+    },
+    {
+      "rule": "docker.non_root",
+      "passed": true,
+      "detail": "non-root user configured"
+    },
+    {
+      "rule": "docker.healthcheck",
+      "passed": false,
+      "detail": "no HEALTHCHECK"
+    },
+    {
+      "rule": "docker.dockerignore",
+      "passed": true,
+      "detail": ".dockerignore present"
+    },
+    {
+      "rule": "license.file_present",
+      "passed": true,
+      "detail": "LICENSE"
+    },
+    {
+      "rule": "license.declared",
+      "passed": true,
+      "detail": "declared: MIT"
+    },
+    {
+      "rule": "license.matches_declaration",
+      "passed": true,
+      "detail": "file: MIT, declared: MIT"
+    },
+    {
+      "rule": "hygiene.no_env_committed",
+      "passed": true,
+      "detail": "no .env file is versioned"
+    },
+    {
+      "rule": "hygiene.gitignore_present",
+      "passed": true,
+      "detail": ".gitignore present"
+    },
+    {
+      "rule": "hygiene.readme_present",
+      "passed": true,
+      "detail": "README present"
+    },
+    {
+      "rule": "dependencies.pyproject_parsed",
+      "passed": true,
+      "detail": "2 direct dependency line(s)"
+    },
+    {
+      "rule": "dependencies.pyproject_reproducible",
+      "passed": true,
+      "detail": "a lockfile pins the resolved versions"
+    }
+  ],
+  "invalid_evidence": []
+}

@@ -1,0 +1,76 @@
+{
+  "arm": "agent",
+  "repo": "seed-06",
+  "kind": "seeded",
+  "source": "eval/_generated/seed-06",
+  "commit": "ad3dc3af46d0d2f811b5439a350d04cf4c5ca548",
+  "files": 11,
+  "dataset_sha256": "fdcbb57582a985c61f8228d954661321f321444fa48ea0f425e712948846f4b7",
+  "ground_truth_sha256": "972deeb5bba2437b23b083d5a7e40ed695bca9cf4554577d682d6dd5bffe91fe",
+  "harness": {
+    "version": "day5-v1",
+    "model": "openai/gpt-oss-120b",
+    "max_completion_tokens": 2048,
+    "max_retries": 2,
+    "max_model_calls": 10,
+    "pause_seconds": 65
+  },
+  "trace": "runs/bench/seed-06-44b5dd3545.jsonl",
+  "ok": true,
+  "error": null,
+  "report": {
+    "trace_id": "44b5dd3545",
+    "mode": "live",
+    "source": "eval/_generated/seed-06",
+    "commit": "ad3dc3af46d0d2f811b5439a350d04cf4c5ca548",
+    "files": 11,
+    "model": "openai/gpt-oss-120b",
+    "stop_reason": "completed",
+    "partial": false,
+    "findings": [
+      {
+        "category": "secrets",
+        "severity": "critical",
+        "title": "GitHub token exposed in source code",
+        "path": "src/app/config.py",
+        "line_start": 4,
+        "line_end": 4,
+        "snippet": "GITHUB_TOKEN = \"[REDACTED]\"",
+        "recommendation": "Remove the hard‑coded token, rotate it on GitHub, and store it securely (e.g., environment variable or secret manager)."
+      }
+    ],
+    "rejected": [],
+    "submitted": 1,
+    "rejected_rate": 0.0,
+    "budget": {
+      "model_calls": 6,
+      "tool_calls": 6,
+      "prompt_tokens": 8570,
+      "context_peak_tokens": 1480,
+      "wall_seconds": 6.016,
+      "max_model_calls": 10,
+      "max_tool_calls": 8,
+      "max_prompt_tokens": 12000,
+      "max_context_tokens": 1800,
+      "max_wall_seconds": 120
+    },
+    "scan": {
+      "candidates": 2,
+      "checks_passed": 18,
+      "checks_total": 20,
+      "by_severity": {
+        "critical": 1,
+        "high": 0,
+        "medium": 1,
+        "low": 0,
+        "info": 0
+      }
+    },
+    "summary": "Audit complete with 1 validated finding(s).",
+    "duration_seconds": 5.609,
+    "trace_path": "C:\\Users\\Graphics\\Desktop\\repo-audit\\runs\\bench\\seed-06-44b5dd3545.jsonl"
+  },
+  "model_calls": 6,
+  "prompt_tokens": 8570,
+  "wall_seconds": 5.609
+}

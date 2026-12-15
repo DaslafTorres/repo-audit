@@ -1,0 +1,145 @@
+{
+  "ok": true,
+  "arm": "scanners",
+  "repo": "seed-13",
+  "kind": "seeded",
+  "source": "eval/_generated/seed-13",
+  "commit": "f9099e602a788c9a1c416d7ef50c7905e2edceb4",
+  "files": 12,
+  "dataset_sha256": "fdcbb57582a985c61f8228d954661321f321444fa48ea0f425e712948846f4b7",
+  "ground_truth_sha256": "972deeb5bba2437b23b083d5a7e40ed695bca9cf4554577d682d6dd5bffe91fe",
+  "harness": {
+    "version": "day5-v1",
+    "model": "none",
+    "max_completion_tokens": 2048,
+    "max_retries": 2,
+    "max_model_calls": 0,
+    "pause_seconds": 0
+  },
+  "candidates": [
+    {
+      "rule": "ci.no_workflow",
+      "category": "ci",
+      "severity_hint": "medium",
+      "title": "No CI workflow",
+      "path": "README.md",
+      "line_start": 1,
+      "line_end": 1,
+      "snippet": "# svc-13",
+      "why": "There is no .github/workflows file, so nothing runs automatically on changes.",
+      "recommendation": "Add a workflow that runs lint and tests on pull requests.",
+      "confidence": 1.0
+    },
+    {
+      "rule": "hygiene.generated_dir_committed",
+      "category": "hygiene",
+      "severity_hint": "medium",
+      "title": "Generated directory committed: __pycache__",
+      "path": "__pycache__/app.cpython-311.pyc",
+      "line_start": 1,
+      "line_end": 1,
+      "snippet": "synthetic bytecode placeholder",
+      "why": "1 file(s) under __pycache__/ are versioned.",
+      "recommendation": "Remove the directory from git and add it to .gitignore.",
+      "confidence": 1.0
+    }
+  ],
+  "checks": [
+    {
+      "rule": "secrets.none_committed",
+      "passed": true,
+      "detail": "no credential-shaped strings found"
+    },
+    {
+      "rule": "ci.workflow_present",
+      "passed": false,
+      "detail": "no workflow files"
+    },
+    {
+      "rule": "ci.runs_on_pr",
+      "passed": false,
+      "detail": "not applicable"
+    },
+    {
+      "rule": "ci.runs_tests",
+      "passed": false,
+      "detail": "not applicable"
+    },
+    {
+      "rule": "tests.present",
+      "passed": true,
+      "detail": "1 test file(s)"
+    },
+    {
+      "rule": "tests.command_declared",
+      "passed": true,
+      "detail": "test command found in a manifest"
+    },
+    {
+      "rule": "lockfile.pyproject.toml",
+      "passed": true,
+      "detail": "locked by uv.lock"
+    },
+    {
+      "rule": "docker.base_pinned",
+      "passed": true,
+      "detail": "1 FROM instruction(s) inspected"
+    },
+    {
+      "rule": "docker.non_root",
+      "passed": true,
+      "detail": "non-root user configured"
+    },
+    {
+      "rule": "docker.healthcheck",
+      "passed": true,
+      "detail": "HEALTHCHECK present"
+    },
+    {
+      "rule": "docker.dockerignore",
+      "passed": true,
+      "detail": ".dockerignore present"
+    },
+    {
+      "rule": "license.file_present",
+      "passed": true,
+      "detail": "LICENSE"
+    },
+    {
+      "rule": "license.declared",
+      "passed": true,
+      "detail": "declared: MIT"
+    },
+    {
+      "rule": "license.matches_declaration",
+      "passed": true,
+      "detail": "file: MIT, declared: MIT"
+    },
+    {
+      "rule": "hygiene.no_env_committed",
+      "passed": true,
+      "detail": "no .env file is versioned"
+    },
+    {
+      "rule": "hygiene.gitignore_present",
+      "passed": true,
+      "detail": ".gitignore present"
+    },
+    {
+      "rule": "hygiene.readme_present",
+      "passed": true,
+      "detail": "README present"
+    },
+    {
+      "rule": "dependencies.pyproject_parsed",
+      "passed": true,
+      "detail": "2 direct dependency line(s)"
+    },
+    {
+      "rule": "dependencies.pyproject_reproducible",
+      "passed": true,
+      "detail": "a lockfile pins the resolved versions"
+    }
+  ],
+  "invalid_evidence": []
+}

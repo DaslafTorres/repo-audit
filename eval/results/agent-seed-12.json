@@ -1,0 +1,86 @@
+{
+  "arm": "agent",
+  "repo": "seed-12",
+  "kind": "seeded",
+  "source": "eval/_generated/seed-12",
+  "commit": "9f5421de08423e7bfd504f039b195fcc3927bd26",
+  "files": 12,
+  "dataset_sha256": "fdcbb57582a985c61f8228d954661321f321444fa48ea0f425e712948846f4b7",
+  "ground_truth_sha256": "972deeb5bba2437b23b083d5a7e40ed695bca9cf4554577d682d6dd5bffe91fe",
+  "harness": {
+    "version": "day5-v1",
+    "model": "openai/gpt-oss-120b",
+    "max_completion_tokens": 2048,
+    "max_retries": 2,
+    "max_model_calls": 10,
+    "pause_seconds": 65
+  },
+  "trace": "runs/bench/seed-12-f3cfe108af.jsonl",
+  "ok": true,
+  "error": null,
+  "report": {
+    "trace_id": "f3cfe108af",
+    "mode": "live",
+    "source": "eval/_generated/seed-12",
+    "commit": "9f5421de08423e7bfd504f039b195fcc3927bd26",
+    "files": 12,
+    "model": "openai/gpt-oss-120b",
+    "stop_reason": "completed",
+    "partial": false,
+    "findings": [
+      {
+        "category": "hygiene",
+        "severity": "medium",
+        "title": ".env file not ignored",
+        "path": ".gitignore",
+        "line_start": 1,
+        "line_end": 3,
+        "snippet": ".venv/\n__pycache__/\n*.pyc",
+        "recommendation": "Add a line for `.env` (e.g., `.env`) to the .gitignore file to prevent accidental committing of environment variable files containing secrets."
+      },
+      {
+        "category": "license",
+        "severity": "low",
+        "title": "License not declared in pyproject.toml",
+        "path": "pyproject.toml",
+        "line_start": 1,
+        "line_end": 12,
+        "snippet": "[project]\nname = \"svc-12\"\nversion = \"0.3.1\"\ndescription = \"Billing service benchmark fixture\"\nrequires-python = \">=3.11\"\ndependencies = [\n    \"fastapi==0.115.0\",\n    \"pydantic==2.9.2\",\n]\n\n[tool.pytest.ini_options]\ntestpaths = [\"tests\"]",
+        "recommendation": "Declare the license in the pyproject.toml under the [project] table, e.g., `license = \"MIT\"`, so package registries and tools can detect it."
+      }
+    ],
+    "rejected": [],
+    "submitted": 2,
+    "rejected_rate": 0.0,
+    "budget": {
+      "model_calls": 5,
+      "tool_calls": 5,
+      "prompt_tokens": 7090,
+      "context_peak_tokens": 1557,
+      "wall_seconds": 6.375,
+      "max_model_calls": 10,
+      "max_tool_calls": 8,
+      "max_prompt_tokens": 12000,
+      "max_context_tokens": 1800,
+      "max_wall_seconds": 120
+    },
+    "scan": {
+      "candidates": 2,
+      "checks_passed": 19,
+      "checks_total": 20,
+      "by_severity": {
+        "critical": 0,
+        "high": 0,
+        "medium": 1,
+        "low": 1,
+        "info": 0
+      }
+    },
+    "summary": "Audit complete with 2 validated finding(s).",
+    "duration_seconds": 6.062,
+    "trace_path": "C:\\Users\\Graphics\\Desktop\\repo-audit\\runs\\bench\\seed-12-f3cfe108af.jsonl"
+  },
+  "model_calls": 5,
+  "prompt_tokens": 7090,
+  "wall_seconds": 6.062
+}

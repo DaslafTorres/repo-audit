@@ -1,0 +1,86 @@
+{
+  "arm": "agent",
+  "repo": "seed-07",
+  "kind": "seeded",
+  "source": "eval/_generated/seed-07",
+  "commit": "fac9819ca2e494e2de1d7ac404ba42486569d47f",
+  "files": 11,
+  "dataset_sha256": "fdcbb57582a985c61f8228d954661321f321444fa48ea0f425e712948846f4b7",
+  "ground_truth_sha256": "972deeb5bba2437b23b083d5a7e40ed695bca9cf4554577d682d6dd5bffe91fe",
+  "harness": {
+    "version": "day5-v1",
+    "model": "openai/gpt-oss-120b",
+    "max_completion_tokens": 2048,
+    "max_retries": 2,
+    "max_model_calls": 10,
+    "pause_seconds": 65
+  },
+  "trace": "runs/bench/seed-07-f734f30755.jsonl",
+  "ok": true,
+  "error": null,
+  "report": {
+    "trace_id": "f734f30755",
+    "mode": "live",
+    "source": "eval/_generated/seed-07",
+    "commit": "fac9819ca2e494e2de1d7ac404ba42486569d47f",
+    "files": 11,
+    "model": "openai/gpt-oss-120b",
+    "stop_reason": "completed",
+    "partial": false,
+    "findings": [
+      {
+        "category": "license",
+        "severity": "medium",
+        "title": "Missing license file",
+        "path": "README.md",
+        "line_start": 1,
+        "line_end": 1,
+        "snippet": "# svc-07",
+        "recommendation": "Add a LICENSE file (e.g., MIT, Apache-2.0) to clearly define usage rights."
+      },
+      {
+        "category": "ci",
+        "severity": "low",
+        "title": "GitHub Action not pinned by SHA",
+        "path": ".github/workflows/ci.yml",
+        "line_start": 12,
+        "line_end": 12,
+        "snippet": "- uses: actions/checkout@v7",
+        "recommendation": "Pin the action to a specific commit SHA to prevent supply‑chain attacks."
+      }
+    ],
+    "rejected": [],
+    "submitted": 2,
+    "rejected_rate": 0.0,
+    "budget": {
+      "model_calls": 7,
+      "tool_calls": 7,
+      "prompt_tokens": 9893,
+      "context_peak_tokens": 1496,
+      "wall_seconds": 6.875,
+      "max_model_calls": 10,
+      "max_tool_calls": 8,
+      "max_prompt_tokens": 12000,
+      "max_context_tokens": 1800,
+      "max_wall_seconds": 120
+    },
+    "scan": {
+      "candidates": 2,
+      "checks_passed": 17,
+      "checks_total": 19,
+      "by_severity": {
+        "critical": 0,
+        "high": 0,
+        "medium": 1,
+        "low": 1,
+        "info": 0
+      }
+    },
+    "summary": "Audit complete with 2 validated finding(s).",
+    "duration_seconds": 6.531,
+    "trace_path": "C:\\Users\\Graphics\\Desktop\\repo-audit\\runs\\bench\\seed-07-f734f30755.jsonl"
+  },
+  "model_calls": 7,
+  "prompt_tokens": 9893,
+  "wall_seconds": 6.531
+}

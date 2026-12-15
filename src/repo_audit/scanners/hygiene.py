@@ -10,6 +10,7 @@ from .base import (
     ScanReport,
     absence_candidate,
     has_file,
+    head_candidate,
     line_candidate,
     read_text,
 )
@@ -158,10 +159,9 @@ def scan(snapshot: Snapshot) -> ScanReport:
         if entry.size > LARGE_FILE_BYTES and entry.path.rsplit("/", 1)[-1] not in LOCKFILE_NAMES
     ]
     for entry in sorted(large, key=lambda item: item.size, reverse=True)[:3]:
-        candidate = line_candidate(
+        candidate = head_candidate(
             snapshot,
             entry.path,
-            1,
             rule="hygiene.large_file",
             category=Category.HYGIENE,
             severity=Severity.LOW,

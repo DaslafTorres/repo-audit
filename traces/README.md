@@ -6,6 +6,12 @@ never calls a model.
 | Trace | Run |
 |---|---|
 | `20261207T021322Z-repo-audit-e4500234b3.jsonl` | Self-audit of this repository: `openai/gpt-oss-120b`, `completed`, 5/8 tool calls, 8,057/12,000 prompt tokens, peak context 1,723/1,800, 3 validated findings, 0 rejected. |
+| `20261215T005247Z-bench-seed-01-5e8875d5d3.jsonl` | Benchmark, seeded fixture with a hardcoded OpenAI key and no lockfile: `completed`, 5/10 model calls, 7,315/12,000 prompt tokens, 2 validated findings, 0 rejected. |
+| `20261215T010023Z-bench-seed-04-7360409b6b.jsonl` | Benchmark, seeded fixture with a license mismatch and an unpinned requirement: `completed`, 5/10 model calls, 7,355/12,000 prompt tokens, 2 validated findings, 0 rejected. |
+| `20261215T074023Z-bench-seed-09-b437cd9cf4.jsonl` | Benchmark, seeded fixture with no lockfile and an unbounded dependency range: `completed`, 4/10 model calls, 5,600/12,000 prompt tokens, 2 validated findings, 0 rejected. |
+| `20261215T074233Z-bench-seed-11-74c1895c34.jsonl` | Benchmark, seeded fixture with a committed private key and no `.dockerignore`: `completed`, 4/10 model calls, 5,655/12,000 prompt tokens, 2 validated findings, 0 rejected. |
+| `20261215T074656Z-bench-real-01-ab6569b5e5.jsonl` | Benchmark, self-audit of `github.com/DaslafTorres/repo-audit`: `completed`, 5/9 model calls, 8,116/12,000 prompt tokens, 3 validated findings (unpinned base image, two floating action tags), 0 rejected. |
+| `20261215T073603Z-bench-seed-05-23cd654c89.jsonl` | Benchmark, seeded fixture, **the failure mode**: `prompt_tokens_exhausted` after 8/10 model calls and 11,615/12,000 prompt tokens with no `submit_findings` call and no findings. Published on purpose — it is one of the five audits excluded from the recall denominator. |
 
 ## Schema
 

@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "frozen_at": "2026-12-14",
+  "profile": {
+    "model": "openai/gpt-oss-120b",
+    "max_prompt_tokens": 12000,
+    "max_tool_calls": 8,
+    "max_context_tokens": 1800,
+    "max_wall_seconds": 120,
+    "max_model_calls": 10
+  },
+  "seeded": [
+    {"id": "seed-01", "batch": 1, "defects": ["secret_openai", "missing_lock"]},
+    {"id": "seed-02", "batch": 1, "defects": ["env_committed", "docker_unpinned"]},
+    {"id": "seed-03", "batch": 1, "defects": ["docker_root", "ci_no_test"]},
+    {"id": "seed-04", "batch": 1, "defects": ["license_mismatch", "unpinned_requirement"]},
+    {"id": "seed-05", "batch": 1, "defects": ["no_tests", "docker_copy_all"]},
+    {"id": "seed-06", "batch": 1, "defects": ["secret_github", "missing_gitignore"]},
+    {"id": "seed-07", "batch": 1, "defects": ["missing_license", "ci_unpinned"]},
+    {"id": "seed-08", "batch": 1, "defects": ["docker_no_healthcheck", "tests_no_command"]},
+    {"id": "seed-09", "batch": 1, "defects": ["unbounded_dependency", "missing_lock"]},
+    {"id": "seed-10", "batch": 1, "defects": ["ci_no_pr", "missing_lock"]},
+    {"id": "seed-11", "batch": 1, "defects": ["private_key", "docker_no_dockerignore"]},
+    {"id": "seed-12", "batch": 1, "defects": ["env_not_ignored", "license_not_declared"]},
+    {"id": "seed-13", "batch": 2, "defects": ["ci_no_workflow", "generated_dir"]},
+    {"id": "seed-14", "batch": 2, "defects": ["large_file", "docker_no_healthcheck"]},
+    {"id": "seed-15", "batch": 2, "defects": ["secret_openai", "git_dependency"]},
+    {"id": "seed-16", "batch": 2, "defects": ["docker_unpinned", "low_ratio"]},
+    {"id": "seed-17", "batch": 2, "defects": ["ci_outdated", "docker_copy_all"]},
+    {"id": "seed-18", "batch": 2, "defects": ["pull_request_target", "ci_no_pr"]},
+    {"id": "seed-19", "batch": 2, "defects": ["env_committed", "docker_root"]},
+    {
+      "id": "seed-20",
+      "batch": 2,
+      "defects": ["secret_github", "unbounded_dependency", "missing_lock"]
+    }
+  ],
+  "clean": [
+    {"id": "clean-01", "batch": 1, "url": "https://github.com/pallets/itsdangerous"},
+    {"id": "clean-02", "batch": 1, "url": "https://github.com/sindresorhus/is-plain-obj"},
+    {"id": "clean-03", "batch": 2, "url": "https://github.com/psf/cachecontrol"},
+    {"id": "clean-04", "batch": 2, "url": "https://github.com/pytest-dev/iniconfig"},
+    {"id": "clean-05", "batch": 2, "url": "https://github.com/encode/starlette"}
+  ],
+  "real": [
+    {"id": "real-01", "batch": 1, "url": "https://github.com/DaslafTorres/repo-audit"},
+    {"id": "real-02", "batch": 1, "url": "https://github.com/DaslafTorres/criptolex-cl"},
+    {"id": "real-03", "batch": 2, "url": "https://github.com/pallets/click"},
+    {"id": "real-04", "batch": 2, "url": "https://github.com/psf/requests"},
+    {"id": "real-05", "batch": 2, "url": "https://github.com/tiangolo/typer"}
+  ]
+}

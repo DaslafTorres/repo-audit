@@ -1,0 +1,155 @@
+{
+  "ok": true,
+  "arm": "scanners",
+  "repo": "seed-04",
+  "kind": "seeded",
+  "source": "eval/_generated/seed-04",
+  "commit": "846ec980ff212dfddc36840d2aa4e0767d7d8094",
+  "files": 13,
+  "dataset_sha256": "fdcbb57582a985c61f8228d954661321f321444fa48ea0f425e712948846f4b7",
+  "ground_truth_sha256": "972deeb5bba2437b23b083d5a7e40ed695bca9cf4554577d682d6dd5bffe91fe",
+  "harness": {
+    "version": "day5-v1",
+    "model": "none",
+    "max_completion_tokens": 2048,
+    "max_retries": 2,
+    "max_model_calls": 0,
+    "pause_seconds": 0
+  },
+  "candidates": [
+    {
+      "rule": "license.mismatch",
+      "category": "license",
+      "severity_hint": "high",
+      "title": "Declared license (Apache-2.0) does not match the license file (MIT)",
+      "path": "LICENSE",
+      "line_start": 1,
+      "line_end": 1,
+      "snippet": "MIT License",
+      "why": "Users will rely on the manifest; a mismatch creates legal ambiguity.",
+      "recommendation": "Make the manifest and the license file say the same thing.",
+      "confidence": 1.0
+    },
+    {
+      "rule": "dependencies.requirements_unpinned",
+      "category": "dependencies",
+      "severity_hint": "medium",
+      "title": "Requirement is not pinned",
+      "path": "requirements.txt",
+      "line_start": 1,
+      "line_end": 1,
+      "snippet": "requests",
+      "why": "An unpinned requirement in requirements.txt is resolved at install time.",
+      "recommendation": "Pin it with '==' or generate a lockfile.",
+      "confidence": 1.0
+    }
+  ],
+  "checks": [
+    {
+      "rule": "secrets.none_committed",
+      "passed": true,
+      "detail": "no credential-shaped strings found"
+    },
+    {
+      "rule": "ci.workflow_present",
+      "passed": true,
+      "detail": "1 workflow file(s)"
+    },
+    {
+      "rule": "ci.runs_on_pr",
+      "passed": true,
+      "detail": "pull_request trigger present"
+    },
+    {
+      "rule": "ci.runs_tests",
+      "passed": true,
+      "detail": "test command found"
+    },
+    {
+      "rule": "ci.actions_pinned_by_sha",
+      "passed": true,
+      "detail": "0 action(s) use tags instead of SHAs"
+    },
+    {
+      "rule": "tests.present",
+      "passed": true,
+      "detail": "1 test file(s)"
+    },
+    {
+      "rule": "tests.command_declared",
+      "passed": true,
+      "detail": "test command found in a manifest"
+    },
+    {
+      "rule": "lockfile.pyproject.toml",
+      "passed": true,
+      "detail": "locked by uv.lock"
+    },
+    {
+      "rule": "docker.base_pinned",
+      "passed": true,
+      "detail": "1 FROM instruction(s) inspected"
+    },
+    {
+      "rule": "docker.non_root",
+      "passed": true,
+      "detail": "non-root user configured"
+    },
+    {
+      "rule": "docker.healthcheck",
+      "passed": true,
+      "detail": "HEALTHCHECK present"
+    },
+    {
+      "rule": "docker.dockerignore",
+      "passed": true,
+      "detail": ".dockerignore present"
+    },
+    {
+      "rule": "license.file_present",
+      "passed": true,
+      "detail": "LICENSE"
+    },
+    {
+      "rule": "license.declared",
+      "passed": true,
+      "detail": "declared: Apache-2.0"
+    },
+    {
+      "rule": "license.matches_declaration",
+      "passed": false,
+      "detail": "file: MIT, declared: APACHE"
+    },
+    {
+      "rule": "hygiene.no_env_committed",
+      "passed": true,
+      "detail": "no .env file is versioned"
+    },
+    {
+      "rule": "hygiene.gitignore_present",
+      "passed": true,
+      "detail": ".gitignore present"
+    },
+    {
+      "rule": "hygiene.readme_present",
+      "passed": true,
+      "detail": "README present"
+    },
+    {
+      "rule": "dependencies.pyproject_parsed",
+      "passed": true,
+      "detail": "2 direct dependency line(s)"
+    },
+    {
+      "rule": "dependencies.pyproject_reproducible",
+      "passed": true,
+      "detail": "a lockfile pins the resolved versions"
+    },
+    {
+      "rule": "dependencies.requirements_pinned",
+      "passed": false,
+      "detail": "1 unpinned requirement(s)"
+    }
+  ],
+  "invalid_evidence": []
+}

@@ -1,0 +1,241 @@
+{
+  "ok": true,
+  "arm": "scanners",
+  "repo": "real-02",
+  "kind": "real",
+  "source": "https://github.com/DaslafTorres/criptolex-cl",
+  "commit": "be29f2e3ec1d1e476890a841b2e39322a6122cf8",
+  "files": 43,
+  "dataset_sha256": "fdcbb57582a985c61f8228d954661321f321444fa48ea0f425e712948846f4b7",
+  "ground_truth_sha256": "972deeb5bba2437b23b083d5a7e40ed695bca9cf4554577d682d6dd5bffe91fe",
+  "harness": {
+    "version": "day5-v1",
+    "model": "none",
+    "max_completion_tokens": 2048,
+    "max_retries": 2,
+    "max_model_calls": 0,
+    "pause_seconds": 0
+  },
+  "candidates": [
+    {
+      "rule": "ci.outdated_action",
+      "category": "ci",
+      "severity_hint": "medium",
+      "title": "Outdated action major version: actions/checkout@v4",
+      "path": ".github/workflows/ci.yml",
+      "line_start": 12,
+      "line_end": 12,
+      "snippet": "- uses: actions/checkout@v4",
+      "why": "The current major version is v7.",
+      "recommendation": "Upgrade to actions/checkout@v7 and pin it by commit SHA.",
+      "confidence": 1.0
+    },
+    {
+      "rule": "ci.outdated_action",
+      "category": "ci",
+      "severity_hint": "medium",
+      "title": "Outdated action major version: astral-sh/setup-uv@v5",
+      "path": ".github/workflows/ci.yml",
+      "line_start": 15,
+      "line_end": 15,
+      "snippet": "uses: astral-sh/setup-uv@v5",
+      "why": "The current major version is v10.",
+      "recommendation": "Upgrade to astral-sh/setup-uv@v10 and pin it by commit SHA.",
+      "confidence": 1.0
+    },
+    {
+      "rule": "docker.base_not_pinned",
+      "category": "docker",
+      "severity_hint": "medium",
+      "title": "Container base image is not pinned by digest",
+      "path": "Dockerfile",
+      "line_start": 3,
+      "line_end": 3,
+      "snippet": "FROM python:3.12-slim",
+      "why": "'python:3.12-slim' can change without notice; a tag is mutable, a digest is not.",
+      "recommendation": "Pin the image as name:tag@sha256:<digest> and update it deliberately.",
+      "confidence": 1.0
+    },
+    {
+      "rule": "ci.action_not_pinned",
+      "category": "ci",
+      "severity_hint": "low",
+      "title": "Action not pinned by commit SHA: actions/checkout",
+      "path": ".github/workflows/ci.yml",
+      "line_start": 12,
+      "line_end": 12,
+      "snippet": "- uses: actions/checkout@v4",
+      "why": "A mutable tag can be retargeted; a commit SHA cannot.",
+      "recommendation": "Pin the action to a full 40-character commit SHA.",
+      "confidence": 0.9
+    },
+    {
+      "rule": "ci.action_not_pinned",
+      "category": "ci",
+      "severity_hint": "low",
+      "title": "Action not pinned by commit SHA: astral-sh/setup-uv",
+      "path": ".github/workflows/ci.yml",
+      "line_start": 15,
+      "line_end": 15,
+      "snippet": "uses: astral-sh/setup-uv@v5",
+      "why": "A mutable tag can be retargeted; a commit SHA cannot.",
+      "recommendation": "Pin the action to a full 40-character commit SHA.",
+      "confidence": 0.9
+    },
+    {
+      "rule": "ci.action_not_pinned",
+      "category": "ci",
+      "severity_hint": "low",
+      "title": "Action not pinned by commit SHA: docker/setup-buildx-action",
+      "path": ".github/workflows/docker.yml",
+      "line_start": 18,
+      "line_end": 18,
+      "snippet": "- uses: docker/setup-buildx-action@v3",
+      "why": "A mutable tag can be retargeted; a commit SHA cannot.",
+      "recommendation": "Pin the action to a full 40-character commit SHA.",
+      "confidence": 0.9
+    },
+    {
+      "rule": "ci.action_not_pinned",
+      "category": "ci",
+      "severity_hint": "low",
+      "title": "Action not pinned by commit SHA: docker/login-action",
+      "path": ".github/workflows/docker.yml",
+      "line_start": 20,
+      "line_end": 20,
+      "snippet": "- uses: docker/login-action@v3",
+      "why": "A mutable tag can be retargeted; a commit SHA cannot.",
+      "recommendation": "Pin the action to a full 40-character commit SHA.",
+      "confidence": 0.9
+    },
+    {
+      "rule": "ci.action_not_pinned",
+      "category": "ci",
+      "severity_hint": "low",
+      "title": "Action not pinned by commit SHA: docker/build-push-action",
+      "path": ".github/workflows/docker.yml",
+      "line_start": 27,
+      "line_end": 27,
+      "snippet": "- uses: docker/build-push-action@v6",
+      "why": "A mutable tag can be retargeted; a commit SHA cannot.",
+      "recommendation": "Pin the action to a full 40-character commit SHA.",
+      "confidence": 0.9
+    },
+    {
+      "rule": "hygiene.large_file",
+      "category": "hygiene",
+      "severity_hint": "low",
+      "title": "Large file committed (3517 KB)",
+      "path": "assets/demo.gif",
+      "line_start": 1,
+      "line_end": 1,
+      "snippet": "GIF89ap\u0003k\u0002��0\u0000\u0000\u0000\u0001\u0000\u0004\u0001\u0000",
+      "why": "Large binary or generated files bloat the repository and slow every clone.",
+      "recommendation": "Move the file to release artifacts or Git LFS, or remove it.",
+      "confidence": 0.8
+    }
+  ],
+  "checks": [
+    {
+      "rule": "secrets.none_committed",
+      "passed": true,
+      "detail": "no credential-shaped strings found"
+    },
+    {
+      "rule": "ci.workflow_present",
+      "passed": true,
+      "detail": "2 workflow file(s)"
+    },
+    {
+      "rule": "ci.runs_on_pr",
+      "passed": true,
+      "detail": "pull_request trigger present"
+    },
+    {
+      "rule": "ci.runs_tests",
+      "passed": true,
+      "detail": "test command found"
+    },
+    {
+      "rule": "ci.actions_pinned_by_sha",
+      "passed": false,
+      "detail": "5 action(s) use tags instead of SHAs"
+    },
+    {
+      "rule": "tests.present",
+      "passed": true,
+      "detail": "5 test file(s)"
+    },
+    {
+      "rule": "tests.command_declared",
+      "passed": true,
+      "detail": "test command found in a manifest"
+    },
+    {
+      "rule": "lockfile.pyproject.toml",
+      "passed": true,
+      "detail": "locked by uv.lock"
+    },
+    {
+      "rule": "docker.base_pinned",
+      "passed": false,
+      "detail": "1 FROM instruction(s) inspected"
+    },
+    {
+      "rule": "docker.non_root",
+      "passed": true,
+      "detail": "non-root user configured"
+    },
+    {
+      "rule": "docker.healthcheck",
+      "passed": true,
+      "detail": "HEALTHCHECK present"
+    },
+    {
+      "rule": "docker.dockerignore",
+      "passed": true,
+      "detail": ".dockerignore present"
+    },
+    {
+      "rule": "license.file_present",
+      "passed": true,
+      "detail": "LICENSE"
+    },
+    {
+      "rule": "license.declared",
+      "passed": true,
+      "detail": "declared: MIT"
+    },
+    {
+      "rule": "license.matches_declaration",
+      "passed": true,
+      "detail": "file: MIT, declared: MIT"
+    },
+    {
+      "rule": "hygiene.no_env_committed",
+      "passed": true,
+      "detail": "no .env file is versioned"
+    },
+    {
+      "rule": "hygiene.gitignore_present",
+      "passed": true,
+      "detail": ".gitignore present"
+    },
+    {
+      "rule": "hygiene.readme_present",
+      "passed": true,
+      "detail": "README present"
+    },
+    {
+      "rule": "dependencies.pyproject_parsed",
+      "passed": true,
+      "detail": "15 direct dependency line(s)"
+    },
+    {
+      "rule": "dependencies.pyproject_reproducible",
+      "passed": true,
+      "detail": "a lockfile pins the resolved versions"
+    }
+  ],
+  "invalid_evidence": []
+}

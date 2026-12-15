@@ -1,0 +1,161 @@
+{
+  "ok": true,
+  "arm": "scanners",
+  "repo": "clean-05",
+  "kind": "clean",
+  "source": "https://github.com/encode/starlette",
+  "commit": "3b1f01ec1e1900837158b08651377a41d25e9817",
+  "files": 152,
+  "dataset_sha256": "fdcbb57582a985c61f8228d954661321f321444fa48ea0f425e712948846f4b7",
+  "ground_truth_sha256": "972deeb5bba2437b23b083d5a7e40ed695bca9cf4554577d682d6dd5bffe91fe",
+  "harness": {
+    "version": "day5-v1",
+    "model": "none",
+    "max_completion_tokens": 2048,
+    "max_retries": 2,
+    "max_model_calls": 0,
+    "pause_seconds": 0
+  },
+  "candidates": [
+    {
+      "rule": "secrets.env_assignment",
+      "category": "secrets",
+      "severity_hint": "high",
+      "title": "Possible hardcoded credential",
+      "path": "docs/config.md",
+      "line_start": 31,
+      "line_end": 31,
+      "snippet": "[REDACTED]",
+      "why": "A secret-like variable is assigned a high-entropy value (entropy 4.0 bits/char).",
+      "recommendation": "Move the value to an environment variable or secret store and rotate it.",
+      "confidence": 0.7
+    },
+    {
+      "rule": "hygiene.env_not_ignored",
+      "category": "hygiene",
+      "severity_hint": "medium",
+      "title": ".gitignore does not ignore .env",
+      "path": ".gitignore",
+      "line_start": 1,
+      "line_end": 1,
+      "snippet": "*.pyc",
+      "why": "The ignore file exists but does not mention .env, so a local secrets file can be committed.",
+      "recommendation": "Add '.env' and '.env.*' (keeping '!.env.example') to .gitignore.",
+      "confidence": 1.0
+    },
+    {
+      "rule": "ci.action_not_pinned",
+      "category": "ci",
+      "severity_hint": "low",
+      "title": "Action not pinned by commit SHA: \"actions/checkout",
+      "path": ".github/workflows/benchmark.yml",
+      "line_start": 25,
+      "line_end": 25,
+      "snippet": "- uses: \"actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1\" # v7.0.1",
+      "why": "A mutable tag can be retargeted; a commit SHA cannot.",
+      "recommendation": "Pin the action to a full 40-character commit SHA.",
+      "confidence": 0.9
+    },
+    {
+      "rule": "hygiene.large_file",
+      "category": "hygiene",
+      "severity_hint": "low",
+      "title": "Large file committed (1305 KB)",
+      "path": "docs/img/gh-actions-fail-test.png",
+      "line_start": 1,
+      "line_end": 1,
+      "snippet": "�PNG",
+      "why": "Large binary or generated files bloat the repository and slow every clone.",
+      "recommendation": "Move the file to release artifacts or Git LFS, or remove it.",
+      "confidence": 0.8
+    }
+  ],
+  "checks": [
+    {
+      "rule": "secrets.none_committed",
+      "passed": false,
+      "detail": "1 candidate(s) across 111 text files"
+    },
+    {
+      "rule": "ci.workflow_present",
+      "passed": true,
+      "detail": "5 workflow file(s)"
+    },
+    {
+      "rule": "ci.runs_on_pr",
+      "passed": true,
+      "detail": "pull_request trigger present"
+    },
+    {
+      "rule": "ci.runs_tests",
+      "passed": true,
+      "detail": "test command found"
+    },
+    {
+      "rule": "ci.actions_pinned_by_sha",
+      "passed": false,
+      "detail": "1 action(s) use tags instead of SHAs"
+    },
+    {
+      "rule": "tests.present",
+      "passed": true,
+      "detail": "37 test file(s)"
+    },
+    {
+      "rule": "tests.command_declared",
+      "passed": true,
+      "detail": "test command found in a manifest"
+    },
+    {
+      "rule": "lockfile.pyproject.toml",
+      "passed": true,
+      "detail": "locked by uv.lock"
+    },
+    {
+      "rule": "docker.dockerfile_present",
+      "passed": false,
+      "detail": "no Dockerfile in the repository (not applicable)"
+    },
+    {
+      "rule": "license.file_present",
+      "passed": true,
+      "detail": "LICENSE.md"
+    },
+    {
+      "rule": "license.declared",
+      "passed": true,
+      "detail": "declared: BSD-3-Clause"
+    },
+    {
+      "rule": "license.matches_declaration",
+      "passed": true,
+      "detail": "file: BSD, declared: BSD"
+    },
+    {
+      "rule": "hygiene.no_env_committed",
+      "passed": true,
+      "detail": "no .env file is versioned"
+    },
+    {
+      "rule": "hygiene.gitignore_present",
+      "passed": true,
+      "detail": ".gitignore present"
+    },
+    {
+      "rule": "hygiene.readme_present",
+      "passed": true,
+      "detail": "README present"
+    },
+    {
+      "rule": "dependencies.pyproject_parsed",
+      "passed": true,
+      "detail": "1 direct dependency line(s)"
+    },
+    {
+      "rule": "dependencies.pyproject_reproducible",
+      "passed": true,
+      "detail": "a lockfile pins the resolved versions"
+    }
+  ],
+  "invalid_evidence": []
+}

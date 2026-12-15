@@ -1,0 +1,86 @@
+{
+  "arm": "agent",
+  "repo": "seed-01",
+  "kind": "seeded",
+  "source": "eval/_generated/seed-01",
+  "commit": "ebda1bca97965b3bcd63b11f5863264b3a28f9bc",
+  "files": 11,
+  "dataset_sha256": "fdcbb57582a985c61f8228d954661321f321444fa48ea0f425e712948846f4b7",
+  "ground_truth_sha256": "972deeb5bba2437b23b083d5a7e40ed695bca9cf4554577d682d6dd5bffe91fe",
+  "trace": "runs/bench/seed-01-5e8875d5d3.jsonl",
+  "ok": true,
+  "error": null,
+  "report": {
+    "trace_id": "5e8875d5d3",
+    "mode": "live",
+    "source": "eval/_generated/seed-01",
+    "commit": "ebda1bca97965b3bcd63b11f5863264b3a28f9bc",
+    "files": 11,
+    "model": "openai/gpt-oss-120b",
+    "stop_reason": "completed",
+    "partial": false,
+    "findings": [
+      {
+        "category": "secrets",
+        "severity": "critical",
+        "title": "Hardcoded OpenAI API key in source code",
+        "path": "src/app/config.py",
+        "line_start": 4,
+        "line_end": 4,
+        "snippet": "OPENAI_API_KEY = \"[REDACTED]\"",
+        "recommendation": "Remove the hardcoded API key, store it securely via environment variables or a secret manager, and rotate the compromised key."
+      },
+      {
+        "category": "lockfile",
+        "severity": "medium",
+        "title": "Missing lockfile for pyproject.toml dependencies",
+        "path": "pyproject.toml",
+        "line_start": 7,
+        "line_end": 10,
+        "snippet": "dependencies = [\n    \"fastapi==0.115.0\",\n    \"pydantic==2.9.2\",\n]",
+        "recommendation": "Generate and commit a lockfile (e.g., poetry.lock, uv.lock) to pin exact dependency versions for reproducible builds."
+      }
+    ],
+    "rejected": [],
+    "submitted": 2,
+    "rejected_rate": 0.0,
+    "budget": {
+      "model_calls": 5,
+      "tool_calls": 5,
+      "prompt_tokens": 7315,
+      "context_peak_tokens": 1578,
+      "wall_seconds": 8.781,
+      "max_model_calls": 10,
+      "max_tool_calls": 8,
+      "max_prompt_tokens": 12000,
+      "max_context_tokens": 1800,
+      "max_wall_seconds": 120
+    },
+    "scan": {
+      "candidates": 2,
+      "checks_passed": 18,
+      "checks_total": 20,
+      "by_severity": {
+        "critical": 1,
+        "high": 0,
+        "medium": 1,
+        "low": 0,
+        "info": 0
+      }
+    },
+    "summary": "Audit complete with 2 validated finding(s).",
+    "duration_seconds": 8.343,
+    "trace_path": "C:\\Users\\Graphics\\Desktop\\repo-audit\\runs\\bench\\seed-01-5e8875d5d3.jsonl"
+  },
+  "model_calls": 5,
+  "prompt_tokens": 7315,
+  "wall_seconds": 8.343,
+  "harness": {
+    "version": "day5-v1",
+    "model": "openai/gpt-oss-120b",
+    "max_completion_tokens": 2048,
+    "max_retries": 1,
+    "max_model_calls": 10,
+    "pause_seconds": 0
+  }
+}

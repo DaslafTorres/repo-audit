@@ -1,0 +1,96 @@
+{
+  "arm": "agent",
+  "repo": "real-01",
+  "kind": "real",
+  "source": "https://github.com/DaslafTorres/repo-audit",
+  "commit": "40de65af34beaa0f4da18ea738a479d3c59a4ade",
+  "files": 93,
+  "dataset_sha256": "fdcbb57582a985c61f8228d954661321f321444fa48ea0f425e712948846f4b7",
+  "ground_truth_sha256": "972deeb5bba2437b23b083d5a7e40ed695bca9cf4554577d682d6dd5bffe91fe",
+  "harness": {
+    "version": "day5-v1",
+    "model": "openai/gpt-oss-120b",
+    "max_completion_tokens": 2048,
+    "max_retries": 2,
+    "max_model_calls": 9,
+    "pause_seconds": 65
+  },
+  "trace": "runs/bench/real-01-ab6569b5e5.jsonl",
+  "ok": true,
+  "error": null,
+  "report": {
+    "trace_id": "ab6569b5e5",
+    "mode": "live",
+    "source": "https://github.com/DaslafTorres/repo-audit",
+    "commit": "40de65af34beaa0f4da18ea738a479d3c59a4ade",
+    "files": 93,
+    "model": "openai/gpt-oss-120b",
+    "stop_reason": "completed",
+    "partial": false,
+    "findings": [
+      {
+        "category": "docker",
+        "severity": "medium",
+        "title": "Base image not pinned by digest",
+        "path": "Dockerfile",
+        "line_start": 3,
+        "line_end": 3,
+        "snippet": "FROM python:3.12-slim",
+        "recommendation": "Pin the base image to a specific digest (e.g., FROM python@sha256:...) to ensure reproducible builds."
+      },
+      {
+        "category": "ci",
+        "severity": "low",
+        "title": "GitHub Action not pinned by commit SHA",
+        "path": ".github/workflows/ci.yml",
+        "line_start": 15,
+        "line_end": 15,
+        "snippet": "      - uses: actions/checkout@v7",
+        "recommendation": "Pin the action to a specific commit SHA (e.g., actions/checkout@<sha>) to prevent supply-chain changes."
+      },
+      {
+        "category": "ci",
+        "severity": "low",
+        "title": "GitHub Action not pinned by commit SHA",
+        "path": ".github/workflows/ci.yml",
+        "line_start": 18,
+        "line_end": 18,
+        "snippet": "      - uses: astral-sh/setup-uv@v10.4.2",
+        "recommendation": "Pin the action to a specific commit SHA (e.g., astral-sh/setup-uv@<sha>) to prevent supply-chain changes."
+      }
+    ],
+    "rejected": [],
+    "submitted": 3,
+    "rejected_rate": 0.0,
+    "budget": {
+      "model_calls": 5,
+      "tool_calls": 5,
+      "prompt_tokens": 8116,
+      "context_peak_tokens": 1734,
+      "wall_seconds": 7.594,
+      "max_model_calls": 9,
+      "max_tool_calls": 8,
+      "max_prompt_tokens": 12000,
+      "max_context_tokens": 1800,
+      "max_wall_seconds": 120
+    },
+    "scan": {
+      "candidates": 3,
+      "checks_passed": 18,
+      "checks_total": 20,
+      "by_severity": {
+        "critical": 0,
+        "high": 0,
+        "medium": 1,
+        "low": 2,
+        "info": 0
+      }
+    },
+    "summary": "Audit complete with 3 validated finding(s).",
+    "duration_seconds": 7.11,
+    "trace_path": "C:\\Users\\Graphics\\Desktop\\repo-audit\\runs\\bench\\real-01-ab6569b5e5.jsonl"
+  },
+  "model_calls": 5,
+  "prompt_tokens": 8116,
+  "wall_seconds": 7.11
+}

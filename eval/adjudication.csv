@@ -1,0 +1,9 @@
+key,repo,category,path,line_start,line_end,decision,defect,reason
+clean-01|.gitignore|1|8|hygiene,clean-01,hygiene,.gitignore,1,8,tp,,itsdangerous ships a .gitignore that never mentions .env; same issue the scanner reports as hygiene.env_not_ignored
+real-01|Dockerfile|3|3|docker,real-01,docker,Dockerfile,3,3,tp,,the Dockerfile uses the floating tag python:3.12-slim; the scanner reports docker.base_not_pinned on the same line
+real-01|.github/workflows/ci.yml|15|15|ci,real-01,ci,.github/workflows/ci.yml,15,15,tp,,"actions/checkout@v7 is a floating major tag, not a commit SHA"
+real-01|.github/workflows/ci.yml|18|18|ci,real-01,ci,.github/workflows/ci.yml,18,18,tp,,"astral-sh/setup-uv@v10.4.2 is a floating tag, not a commit SHA"
+seed-01|pyproject.toml|7|10|lockfile,seed-01,lockfile,pyproject.toml,7,10,tp,seed-01-missing_lock,"same defect as the seeded missing_lock (there is no uv.lock); cited on the dependencies block instead of the scanner anchor at line 1, so the mechanical line-overlap rule did not match it"
+seed-10|pyproject.toml|7|10|lockfile,seed-10,lockfile,pyproject.toml,7,10,tp,seed-10-missing_lock,same defect as the seeded missing_lock (there is no uv.lock); cited on the dependencies block instead of the scanner anchor at line 1
+seed-10|.github/workflows/ci.yml|3|5|ci,seed-10,ci,.github/workflows/ci.yml,3,5,tp,seed-10-ci_no_pr,same defect as the seeded ci_no_pr (the workflow has no pull_request trigger); cited on the trigger block instead of the scanner anchor at line 1
+seed-12|pyproject.toml|1|12|license,seed-12,license,pyproject.toml,1,12,tp,seed-12-license_not_declared,"same defect as the seeded license_not_declared (pyproject.toml declares no license); cited on pyproject.toml instead of the scanner anchor in LICENSE, which is the better anchor"

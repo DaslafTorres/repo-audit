@@ -11,8 +11,8 @@ with verifiable evidence, hard budgets and a full trace.
 This is the same principle as a citation contract in a RAG system, applied to code
 review: the model may not assert anything it cannot point at.
 
-**Status:** day 4 of 7 — API/SSE, approval UI, public replay and invitation codes. The
-benchmark and the portfolio case study are next.
+**Status:** day 5 of 7 — the benchmark is measured: 30 repositories, two arms, one frozen
+ground truth. Public deploy and the portfolio case study are next.
 
 ---
 
@@ -262,9 +262,79 @@ stream and the approval request must meet the same container.
 - SQLite on one Volume. Fine for ten audits a day; not a multi-writer design.
 - The public replay serves curated traces, not arbitrary live runs. Curated is the point:
   a replay is a recording of a real run, not a second execution.
-- Groq's free tier allows roughly ten agent audits per day. The quota is published instead
-  of hidden behind a queue that never drains.
+- Groq's free tier allows roughly ten agent audits per day — 100 requests a day and 8,000
+  tokens per minute. The quota is published instead of hidden behind a queue that never
+  drains, and the benchmark paces itself inside it instead of buying more.
+- Five of the sixteen benchmark audits never called `submit_findings`: the model explored
+  until the prompt budget ran out. Those audits are excluded from the recall denominator
+  and published apart; fixing the behaviour is day 6 work, labelled v2.
 - No code execution and no patches in v1. The agent diagnoses; a human fixes.
+
+## Benchmark
+
+Thirty repositories, two arms, one frozen ground truth, $0 of API spend. The numbers below
+come from `eval/results/summary.json`; the dataset and the ground truth are hashed, so the
+result can be checked against the commit that produced it.
+
+| Arm | Repos | What it does |
+|---|---|---|
+| Seeded | 20 | Generated fixtures: a clean baseline that passes all eight scanners with zero candidates, plus 2–3 injected defects (41 in total) |
+| Clean | 5 | Small public repositories with no known defect |
+| Real | 5 | Public repositories, including this one |
+
+### Agent vs. scanners (16 audited repositories)
+
+| Metric | Value |
+|---|---|
+| Recall (pre-registered rule: same path, overlapping lines) | **72.2%** (13/18) |
+| Recall, anchor-adjusted (post-hoc, labelled as such) | **94.4%** (17/18) |
+| Classification rate (right category on a matched finding) | 92.9% (13/14) |
+| Precision after manual adjudication | **100%** (22 TP, 0 FP, 0 uncertain) |
+| Rejection rate (evidence contract) | **0.0%** (0 of 22 submitted) |
+| Model calls per audit | p50 5, p95 8 (86 calls in total) |
+| Prompt tokens per audit | p50 7,735, p95 11,634 (128,316 in total) |
+| Wall clock per audit | p50 6.2 s, p95 9.5 s |
+| Stop reasons | completed 11, `prompt_tokens_exhausted` 4, `max_model_calls` 1 |
+
+Five of the sixteen audits never called `submit_findings`; they are **excluded from the
+recall denominator and published apart** in `eval/results/summary.md`, with their stop
+reason, calls and tokens. That is a decision, not an accident: an audit that never reported
+measures an execution failure, not the ability to detect a defect.
+
+The difference between 72.2% and 94.4% is not the model guessing better. Four of the five
+mechanical misses are findings the model **did** report, cited on a different line of the
+same file — the absence-type defects ("there is no lockfile", "the workflow has no
+`pull_request` trigger") have no natural line, and the ground truth uses the scanner's
+anchor. The headline number stays the pre-registered one; the adjusted one is published next
+to it, labelled post-hoc.
+
+The scanner arm covers all 30 repositories for free: 125 candidates, 100% recall on the
+seeded set, **0 candidates with invalid evidence**. Its recall is 100% *by construction* —
+the ground truth is scanner-anchored and `eval/seed.py --check` fails unless every seeded
+defect has a scanner candidate — so the scanners arm is a control, not a result. Its
+precision on the clean and real repositories is not adjudicated and is not claimed.
+
+Every accepted finding that did not match the ground truth was adjudicated by hand in
+`eval/adjudication.csv` with a decision (`tp`/`fp`/`uncertain`) and a reason. All eight were
+true positives: four are the seeded defects cited on another anchor, and four are real
+issues in public repositories (a `.gitignore` that never mentions `.env`, a base image
+without a digest, two workflow actions pinned to floating tags).
+
+### Reproducing it
+
+```bash
+python -m eval.seed --check              # regenerate, compare with the frozen truth
+python -m eval.run --arm scanners        # free, 30 repositories
+python -m eval.run --arm agent --batch 1 --max-calls 95 --pause-seconds 65
+python -m eval.metrics --write-adjudication
+python -m eval.metrics
+```
+
+The agent arm is resumable: a completed result for the same dataset hash is not repeated, a
+run that ends in `model_error` is retried, and every result records the harness that
+produced it. Groq's free tier is the binding constraint — 100 requests a day and 8,000
+tokens per minute, so audits are paced at least 65 seconds apart. That is why 30 agent
+audits take two days, and why the benchmark does not buy quota.
 
 ## This repository audits itself
 
@@ -275,7 +345,9 @@ credible.
 
 The committed self-audit trace reports **3 candidates** (one medium, two low), **18 of 20**
 checks passing, **3 validated findings** and **0 rejected**. It is the trace the public
-replay uses.
+replay uses. The benchmark reproduced it: the agent audit of this repository found the same
+three issues — the unpinned base image and the two workflow actions on floating tags — in
+5 model calls and 8,116 prompt tokens, with nothing rejected and nothing invented.
 
 ## Layout
 
@@ -295,7 +367,9 @@ src/repo_audit/
   static/        HTML, vanilla JS and CSS, served by FastAPI
   cli.py         repo-audit scan|audit <path-or-url> [--json]
   tools/         the six read-only tools plus the dispatcher
+  bench.py       benchmark arithmetic: matching, recall, precision, percentiles
 traces/          curated real traces, used by the public replay
+eval/            benchmark harness: dataset, runs, metrics, adjudication (not packaged)
 scripts/         admin invitation script and manual diagnostics (not packaged)
 deploy/          Modal web deployment
 tests/           generated fixtures, no committed .git directories
@@ -306,15 +380,17 @@ tests/           generated fixtures, no committed .git directories
 - Day 2: eight deterministic scanners and their evidence format. **Done.**
 - Day 3: agent loop, budget enforcement, JSONL traces. **Done.**
 - Day 4: SSE timeline, approval UI, public replay, invitation codes. **Done.**
-- Day 5: benchmark (20 seeded, 5 clean, 5 real) and first metrics.
-- Day 6: tuning, public deploy, README with real numbers, GIF.
+- Day 5: benchmark (20 seeded, 5 clean, 5 real) and first metrics. **Done** — 16 agent
+  audits measured, 30/30 scanner audits, numbers in the section above.
+- Day 6: tuning (the agent that never reports), public deploy, GIF.
 - Day 7: EN/ES case study and portfolio cards.
 
 ## Tests
 
-`uv run pytest` runs 229 tests without network or an API key: 228 pass and 1 is skipped
+`uv run pytest` runs 258 tests without network or an API key: 257 pass and 1 is skipped
 when the host cannot create symlinks. The API tests use `TestClient`, a scripted model
-client and SQLite in `tmp_path`; the replay tests stream the committed trace.
+client and SQLite in `tmp_path`; the replay tests stream the committed trace; the benchmark
+tests cover the matching rules, the dataset contract and the metric aggregation.
 
 ## License
 

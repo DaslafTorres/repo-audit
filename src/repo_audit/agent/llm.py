@@ -7,6 +7,7 @@ imports the SDK.
 
 from __future__ import annotations
 
+import re
 import time
 from dataclasses import dataclass
 from typing import Any, Protocol
@@ -56,8 +57,11 @@ class GroqClient:
         *,
         model: str = DEFAULT_MODEL,
         temperature: float = 0.1,
-        max_tokens: int = 800,
-        max_retries: int = 1,
+        # A terminal ``submit_findings`` call carries every finding at once, so
+        # the completion cap has to fit a full report. Truncation here shows up
+        # as a provider 400 (unparseable tool arguments), not as a short answer.
+        max_tokens: int = 2048,
+        max_retries: int = 2,
     ) -> None:
         if not api_key:
             raise LLMError("GROQ_API_KEY is empty")
@@ -108,15 +112,35 @@ class GroqClient:
                 last_error = exc
                 if attempt >= self.max_retries:
                     break
+                delay = _retry_delay(exc)
                 remaining = deadline - time.monotonic()
-                if remaining <= 0:
+                if remaining <= delay:
                     break
-                time.sleep(min(1.5, max(0.0, remaining - 0.05)))
+                time.sleep(delay)
             except Exception as exc:
                 raise LLMError(f"{type(exc).__name__}: {exc}") from exc
 
         detail = f"{type(last_error).__name__}: {last_error}" if last_error else "unknown error"
         raise LLMError(f"model call failed after retries: {detail}")
+
+
+_RETRY_AFTER = re.compile(r"try again in ([\d.]+)\s*s", re.IGNORECASE)
+
+
+def _retry_delay(exc: Exception) -> float:
+    """Honour the provider's own backoff hint when it gives one.
+
+    Groq's free tier is bounded by tokens per minute, so a 429 usually asks for
+    a few seconds. Sleeping less just burns the retry budget and then fails the
+    whole audit; sleeping more than ten seconds would eat the wall-clock budget.
+    """
+    match = _RETRY_AFTER.search(str(exc))
+    if match:
+        try:
+            return min(10.0, max(0.5, float(match.group(1)) + 0.25))
+        except ValueError:
+            pass
+    return 2.0
 
 
 def _to_model_response(response: Any, requested_model: str) -> ModelResponse:

@@ -19,6 +19,8 @@ runs/
 snapshots/
 work/
 data/
+eval/_generated/
+eval/_clones/
 *.log
 
 # local planning notes (not part of the published repository)

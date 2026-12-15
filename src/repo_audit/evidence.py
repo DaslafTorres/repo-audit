@@ -10,6 +10,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 
+from .config import MAX_FILE_BYTES
 from .errors import BinaryFileError, FileTooLargeError, PathEscapeError
 from .models import Finding
 from .snapshot import Snapshot
@@ -27,6 +28,8 @@ _SECRET_PATTERNS = (
 )
 
 _HIGH_ENTROPY = re.compile(r"(?<![A-Za-z0-9+/=])[A-Za-z0-9+/]{32,}={0,2}(?![A-Za-z0-9+/=])")
+
+_URL_CREDENTIALS = re.compile(r"(?i)\b([a-z][a-z0-9+.\-]*://[^\s:/@]{1,64}):([^\s@/]{4,})@")
 
 
 @dataclass(frozen=True)
@@ -53,27 +56,37 @@ def redact(text: str) -> str:
     """Remove credential-shaped strings from anything that leaves the server."""
     for pattern in _SECRET_PATTERNS:
         text = pattern.sub("[REDACTED]", text)
+    text = _URL_CREDENTIALS.sub(r"\1:[REDACTED]@", text)
     return _HIGH_ENTROPY.sub(_redact_high_entropy, text)
 
 
 def check_evidence(finding: Finding, snapshot: Snapshot) -> EvidenceCheck:
     """Validate one finding against the snapshot and return the cited text."""
+    bounded = False
     try:
         if snapshot.get(finding.path) is None:
             return EvidenceCheck(False, f"path not found in snapshot: {finding.path}")
-        lines = snapshot.read_lines(finding.path)
+        try:
+            lines = snapshot.read_lines(finding.path)
+        except FileTooLargeError:
+            # A finding about the file itself (a committed dump) can still be
+            # cited from the readable prefix. The snippet must appear there.
+            data = snapshot.read_head(finding.path, max_bytes=MAX_FILE_BYTES)
+            lines = data.decode("utf-8", errors="replace").splitlines()
+            bounded = True
     except PathEscapeError:
         return EvidenceCheck(False, f"path rejected: {finding.path}")
     except FileNotFoundError:
         return EvidenceCheck(False, f"path not found in snapshot: {finding.path}")
-    except (BinaryFileError, FileTooLargeError) as exc:
+    except BinaryFileError as exc:
         return EvidenceCheck(False, f"cannot read {finding.path}: {exc}")
 
     total_lines = len(lines)
     if finding.line_end > total_lines:
+        where = "the readable prefix" if bounded else "the file"
         return EvidenceCheck(
             False,
-            f"line range {finding.line_start}-{finding.line_end} is outside the file "
+            f"line range {finding.line_start}-{finding.line_end} is outside {where} "
             f"({total_lines} lines)",
         )
 

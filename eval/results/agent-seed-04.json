@@ -1,0 +1,86 @@
+{
+  "arm": "agent",
+  "repo": "seed-04",
+  "kind": "seeded",
+  "source": "eval/_generated/seed-04",
+  "commit": "846ec980ff212dfddc36840d2aa4e0767d7d8094",
+  "files": 13,
+  "dataset_sha256": "fdcbb57582a985c61f8228d954661321f321444fa48ea0f425e712948846f4b7",
+  "ground_truth_sha256": "972deeb5bba2437b23b083d5a7e40ed695bca9cf4554577d682d6dd5bffe91fe",
+  "trace": "runs/bench/seed-04-7360409b6b.jsonl",
+  "ok": true,
+  "error": null,
+  "report": {
+    "trace_id": "7360409b6b",
+    "mode": "live",
+    "source": "eval/_generated/seed-04",
+    "commit": "846ec980ff212dfddc36840d2aa4e0767d7d8094",
+    "files": 13,
+    "model": "openai/gpt-oss-120b",
+    "stop_reason": "completed",
+    "partial": false,
+    "findings": [
+      {
+        "category": "license",
+        "severity": "high",
+        "title": "License declaration mismatch",
+        "path": "LICENSE",
+        "line_start": 1,
+        "line_end": 1,
+        "snippet": "MIT License",
+        "recommendation": "Align the declared license in pyproject.toml with the LICENSE file, e.g., change the declaration to MIT or replace the LICENSE file with Apache-2.0 text."
+      },
+      {
+        "category": "dependencies",
+        "severity": "medium",
+        "title": "Unpinned requirement in requirements.txt",
+        "path": "requirements.txt",
+        "line_start": 1,
+        "line_end": 1,
+        "snippet": "requests",
+        "recommendation": "Pin the version of the requirement, e.g., use 'requests==2.28.1' to ensure reproducible builds."
+      }
+    ],
+    "rejected": [],
+    "submitted": 2,
+    "rejected_rate": 0.0,
+    "budget": {
+      "model_calls": 5,
+      "tool_calls": 5,
+      "prompt_tokens": 7355,
+      "context_peak_tokens": 1603,
+      "wall_seconds": 10.547,
+      "max_model_calls": 10,
+      "max_tool_calls": 8,
+      "max_prompt_tokens": 12000,
+      "max_context_tokens": 1800,
+      "max_wall_seconds": 120
+    },
+    "scan": {
+      "candidates": 2,
+      "checks_passed": 19,
+      "checks_total": 21,
+      "by_severity": {
+        "critical": 0,
+        "high": 1,
+        "medium": 1,
+        "low": 0,
+        "info": 0
+      }
+    },
+    "summary": "Audit complete with 2 validated finding(s).",
+    "duration_seconds": 10.157,
+    "trace_path": "C:\\Users\\Graphics\\Desktop\\repo-audit\\runs\\bench\\seed-04-7360409b6b.jsonl"
+  },
+  "model_calls": 5,
+  "prompt_tokens": 7355,
+  "wall_seconds": 10.157,
+  "harness": {
+    "version": "day5-v1",
+    "model": "openai/gpt-oss-120b",
+    "max_completion_tokens": 2048,
+    "max_retries": 2,
+    "max_model_calls": 10,
+    "pause_seconds": 65
+  }
+}

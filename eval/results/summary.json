@@ -1,0 +1,394 @@
+{
+  "generated_at": "2026-12-15T11:35:44+00:00",
+  "dataset_sha256": "fdcbb57582a985c61f8228d954661321f321444fa48ea0f425e712948846f4b7",
+  "ground_truth_sha256": "972deeb5bba2437b23b083d5a7e40ed695bca9cf4554577d682d6dd5bffe91fe",
+  "defects": 41,
+  "arms": {
+    "agent": {
+      "runs": {
+        "total": 16,
+        "ok": 16,
+        "failed": 0,
+        "reported": 11,
+        "unreported": 5
+      },
+      "repos": {
+        "clean": 2,
+        "real": 2,
+        "seeded": 12
+      },
+      "recall": {
+        "defects": 18,
+        "detected": 13,
+        "value": 0.7222,
+        "excluded_defects": 23,
+        "missed": [
+          {
+            "id": "seed-01-missing_lock",
+            "category": "lockfile",
+            "path": "pyproject.toml"
+          },
+          {
+            "id": "seed-06-missing_gitignore",
+            "category": "hygiene",
+            "path": "README.md"
+          },
+          {
+            "id": "seed-10-ci_no_pr",
+            "category": "ci",
+            "path": ".github/workflows/ci.yml"
+          },
+          {
+            "id": "seed-10-missing_lock",
+            "category": "lockfile",
+            "path": "pyproject.toml"
+          },
+          {
+            "id": "seed-12-license_not_declared",
+            "category": "license",
+            "path": "LICENSE"
+          }
+        ],
+        "anchor_adjusted": {
+          "detected": 17,
+          "value": 0.9444,
+          "note": "post-hoc: counts defects whose finding the human adjudicated as the same defect cited on a different line"
+        }
+      },
+      "excluded_audits": [
+        {
+          "repo": "clean-02",
+          "kind": "clean",
+          "stop_reason": "prompt_tokens_exhausted",
+          "model_calls": 6,
+          "prompt_tokens": 10416,
+          "wall_seconds": 4.375,
+          "error": null
+        },
+        {
+          "repo": "real-02",
+          "kind": "real",
+          "stop_reason": "max_model_calls",
+          "model_calls": 4,
+          "prompt_tokens": 6944,
+          "wall_seconds": 6.359,
+          "error": null
+        },
+        {
+          "repo": "seed-03",
+          "kind": "seeded",
+          "stop_reason": "prompt_tokens_exhausted",
+          "model_calls": 7,
+          "prompt_tokens": 10561,
+          "wall_seconds": 9.297,
+          "error": null
+        },
+        {
+          "repo": "seed-05",
+          "kind": "seeded",
+          "stop_reason": "prompt_tokens_exhausted",
+          "model_calls": 8,
+          "prompt_tokens": 11615,
+          "wall_seconds": 7.531,
+          "error": null
+        },
+        {
+          "repo": "seed-08",
+          "kind": "seeded",
+          "stop_reason": "prompt_tokens_exhausted",
+          "model_calls": 8,
+          "prompt_tokens": 11692,
+          "wall_seconds": 6.062,
+          "error": null
+        }
+      ],
+      "findings": {
+        "accepted": 22,
+        "on_seeded": 18,
+        "matched": 14,
+        "duplicates": 1,
+        "unmatched": 4,
+        "category_matches": 13,
+        "category_rate": 0.9286
+      },
+      "precision": {
+        "applicable": true,
+        "adjudicable": 8,
+        "true_positives": 22,
+        "false_positives": 0,
+        "uncertain": 0,
+        "unlabelled": 0,
+        "value": 1.0
+      },
+      "rejection": {
+        "submitted": 22,
+        "rejected": 0,
+        "rate": 0.0
+      },
+      "cost": {
+        "model_calls": 86,
+        "prompt_tokens": 128316,
+        "wall_seconds": {
+          "total": 101.52,
+          "p50": 6.21,
+          "p95": 9.51
+        },
+        "calls": {
+          "p50": 5.0,
+          "p95": 8.0,
+          "max": 8
+        },
+        "tokens": {
+          "p50": 7735.5,
+          "p95": 11634.25,
+          "max": 11692
+        }
+      },
+      "stop_reasons": {
+        "completed": 11,
+        "max_model_calls": 1,
+        "prompt_tokens_exhausted": 4
+      },
+      "errors": [],
+      "rows_by_category": {
+        "secrets": {
+          "defects": 3,
+          "detected": 3,
+          "kinds": [
+            "secret_openai",
+            "secret_github",
+            "private_key"
+          ],
+          "recall": 1.0
+        },
+        "lockfile": {
+          "defects": 3,
+          "detected": 1,
+          "kinds": [
+            "missing_lock",
+            "missing_lock",
+            "missing_lock"
+          ],
+          "recall": 0.3333
+        },
+        "hygiene": {
+          "defects": 3,
+          "detected": 2,
+          "kinds": [
+            "env_committed",
+            "missing_gitignore",
+            "env_not_ignored"
+          ],
+          "recall": 0.6667
+        },
+        "docker": {
+          "defects": 2,
+          "detected": 2,
+          "kinds": [
+            "docker_unpinned",
+            "docker_no_dockerignore"
+          ],
+          "recall": 1.0
+        },
+        "license": {
+          "defects": 3,
+          "detected": 2,
+          "kinds": [
+            "license_mismatch",
+            "missing_license",
+            "license_not_declared"
+          ],
+          "recall": 0.6667
+        },
+        "dependencies": {
+          "defects": 2,
+          "detected": 2,
+          "kinds": [
+            "unpinned_requirement",
+            "unbounded_dependency"
+          ],
+          "recall": 1.0
+        },
+        "ci": {
+          "defects": 2,
+          "detected": 1,
+          "kinds": [
+            "ci_unpinned",
+            "ci_no_pr"
+          ],
+          "recall": 0.5
+        }
+      }
+    },
+    "scanners": {
+      "runs": {
+        "total": 30,
+        "ok": 30,
+        "failed": 0,
+        "reported": 0,
+        "unreported": 0
+      },
+      "repos": {
+        "clean": 5,
+        "real": 5,
+        "seeded": 20
+      },
+      "recall": {
+        "defects": 41,
+        "detected": 41,
+        "value": 1.0,
+        "excluded_defects": 0,
+        "missed": [],
+        "anchor_adjusted": {
+          "detected": 41,
+          "value": 1.0,
+          "note": "post-hoc: counts defects whose finding the human adjudicated as the same defect cited on a different line"
+        }
+      },
+      "excluded_audits": [],
+      "findings": {
+        "accepted": 125,
+        "on_seeded": 44,
+        "matched": 44,
+        "duplicates": 3,
+        "unmatched": 0,
+        "category_matches": 42,
+        "category_rate": 0.9545
+      },
+      "precision": {
+        "applicable": false,
+        "adjudicable": 81,
+        "true_positives": 47,
+        "false_positives": 0,
+        "uncertain": 0,
+        "unlabelled": 78,
+        "value": null
+      },
+      "rejection": {
+        "submitted": 0,
+        "rejected": 0,
+        "rate": null
+      },
+      "cost": {
+        "model_calls": 0,
+        "prompt_tokens": 0,
+        "wall_seconds": {
+          "total": 0,
+          "p50": null,
+          "p95": null
+        },
+        "calls": {
+          "p50": null,
+          "p95": null,
+          "max": 0
+        },
+        "tokens": {
+          "p50": null,
+          "p95": null,
+          "max": 0
+        }
+      },
+      "stop_reasons": {},
+      "errors": [],
+      "rows_by_category": {
+        "secrets": {
+          "defects": 5,
+          "detected": 5,
+          "kinds": [
+            "secret_openai",
+            "secret_github",
+            "private_key",
+            "secret_openai",
+            "secret_github"
+          ],
+          "recall": 1.0
+        },
+        "lockfile": {
+          "defects": 4,
+          "detected": 4,
+          "kinds": [
+            "missing_lock",
+            "missing_lock",
+            "missing_lock",
+            "missing_lock"
+          ],
+          "recall": 1.0
+        },
+        "hygiene": {
+          "defects": 6,
+          "detected": 6,
+          "kinds": [
+            "env_committed",
+            "missing_gitignore",
+            "env_not_ignored",
+            "generated_dir",
+            "large_file",
+            "env_committed"
+          ],
+          "recall": 1.0
+        },
+        "docker": {
+          "defects": 9,
+          "detected": 9,
+          "kinds": [
+            "docker_unpinned",
+            "docker_root",
+            "docker_copy_all",
+            "docker_no_healthcheck",
+            "docker_no_dockerignore",
+            "docker_no_healthcheck",
+            "docker_unpinned",
+            "docker_copy_all",
+            "docker_root"
+          ],
+          "recall": 1.0
+        },
+        "ci": {
+          "defects": 7,
+          "detected": 7,
+          "kinds": [
+            "ci_no_test",
+            "ci_unpinned",
+            "ci_no_pr",
+            "ci_no_workflow",
+            "ci_outdated",
+            "pull_request_target",
+            "ci_no_pr"
+          ],
+          "recall": 1.0
+        },
+        "license": {
+          "defects": 3,
+          "detected": 3,
+          "kinds": [
+            "license_mismatch",
+            "missing_license",
+            "license_not_declared"
+          ],
+          "recall": 1.0
+        },
+        "dependencies": {
+          "defects": 4,
+          "detected": 4,
+          "kinds": [
+            "unpinned_requirement",
+            "unbounded_dependency",
+            "git_dependency",
+            "unbounded_dependency"
+          ],
+          "recall": 1.0
+        },
+        "tests": {
+          "defects": 3,
+          "detected": 3,
+          "kinds": [
+            "no_tests",
+            "tests_no_command",
+            "low_ratio"
+          ],
+          "recall": 1.0
+        }
+      }
+    }
+  }
+}

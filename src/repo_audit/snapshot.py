@@ -195,6 +195,17 @@ class Snapshot:
             raise FileTooLargeError(f"{path} is {size} bytes (limit {max_bytes})")
         return resolved.read_bytes()
 
+    def read_head(self, path: str, *, max_bytes: int = 8192) -> bytes:
+        """Read at most ``max_bytes`` from the start, even for files above the cap.
+
+        Used to cite a file that is too large to read whole (a committed dump,
+        for instance). The caller must treat the result as a prefix, not the
+        file.
+        """
+        resolved = self.resolve(path)
+        with resolved.open("rb") as handle:
+            return handle.read(max_bytes)
+
     def is_binary(self, path: str) -> bool:
         resolved = self.resolve(path)
         with resolved.open("rb") as handle:

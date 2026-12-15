@@ -1,0 +1,265 @@
+{
+  "ok": true,
+  "arm": "scanners",
+  "repo": "real-04",
+  "kind": "real",
+  "source": "https://github.com/psf/requests",
+  "commit": "76dfda3dbbe33933fa68700320ad889a3b97aa6a",
+  "files": 130,
+  "dataset_sha256": "fdcbb57582a985c61f8228d954661321f321444fa48ea0f425e712948846f4b7",
+  "ground_truth_sha256": "972deeb5bba2437b23b083d5a7e40ed695bca9cf4554577d682d6dd5bffe91fe",
+  "harness": {
+    "version": "day5-v1",
+    "model": "none",
+    "max_completion_tokens": 2048,
+    "max_retries": 2,
+    "max_model_calls": 0,
+    "pause_seconds": 0
+  },
+  "candidates": [
+    {
+      "rule": "ci.no_test_step",
+      "category": "ci",
+      "severity_hint": "medium",
+      "title": "CI does not appear to run tests",
+      "path": ".github/workflows/close-issues.yml",
+      "line_start": 1,
+      "line_end": 1,
+      "snippet": "name: 'Autoclose Issues'",
+      "why": "No test command (pytest, npm test, go test, cargo test...) was found in the workflows.",
+      "recommendation": "Add a step that runs the test suite.",
+      "confidence": 1.0
+    },
+    {
+      "rule": "hygiene.env_not_ignored",
+      "category": "hygiene",
+      "severity_hint": "medium",
+      "title": ".gitignore does not ignore .env",
+      "path": ".gitignore",
+      "line_start": 1,
+      "line_end": 1,
+      "snippet": ".coverage",
+      "why": "The ignore file exists but does not mention .env, so a local secrets file can be committed.",
+      "recommendation": "Add '.env' and '.env.*' (keeping '!.env.example') to .gitignore.",
+      "confidence": 1.0
+    },
+    {
+      "rule": "lockfile.pyproject.toml.unlocked",
+      "category": "lockfile",
+      "severity_hint": "medium",
+      "title": "pyproject.toml has no lockfile",
+      "path": "pyproject.toml",
+      "line_start": 5,
+      "line_end": 5,
+      "snippet": "[project]",
+      "why": "The manifest declares dependencies but no lockfile pins their resolved versions (uv.lock, poetry.lock, Pipfile.lock). Builds are not reproducible.",
+      "recommendation": "Commit one of: uv.lock, poetry.lock, Pipfile.lock.",
+      "confidence": 1.0
+    },
+    {
+      "rule": "ci.action_not_pinned",
+      "category": "ci",
+      "severity_hint": "low",
+      "title": "Action not pinned by commit SHA: \"actions/checkout",
+      "path": ".github/workflows/publish.yml",
+      "line_start": 26,
+      "line_end": 26,
+      "snippet": "uses: \"actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0\" # v7.0.0",
+      "why": "A mutable tag can be retargeted; a commit SHA cannot.",
+      "recommendation": "Pin the action to a full 40-character commit SHA.",
+      "confidence": 0.9
+    },
+    {
+      "rule": "ci.action_not_pinned",
+      "category": "ci",
+      "severity_hint": "low",
+      "title": "Action not pinned by commit SHA: \"actions/setup-python",
+      "path": ".github/workflows/publish.yml",
+      "line_start": 31,
+      "line_end": 31,
+      "snippet": "uses: \"actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0\" # v7.1.0",
+      "why": "A mutable tag can be retargeted; a commit SHA cannot.",
+      "recommendation": "Pin the action to a full 40-character commit SHA.",
+      "confidence": 0.9
+    },
+    {
+      "rule": "ci.action_not_pinned",
+      "category": "ci",
+      "severity_hint": "low",
+      "title": "Action not pinned by commit SHA: \"actions/upload-artifact",
+      "path": ".github/workflows/publish.yml",
+      "line_start": 44,
+      "line_end": 44,
+      "snippet": "uses: \"actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f\"",
+      "why": "A mutable tag can be retargeted; a commit SHA cannot.",
+      "recommendation": "Pin the action to a full 40-character commit SHA.",
+      "confidence": 0.9
+    },
+    {
+      "rule": "ci.action_not_pinned",
+      "category": "ci",
+      "severity_hint": "low",
+      "title": "Action not pinned by commit SHA: \"actions/download-artifact",
+      "path": ".github/workflows/publish.yml",
+      "line_start": 64,
+      "line_end": 64,
+      "snippet": "uses: \"actions/download-artifact@70fc10c6e5e1ce46ad2ea6f2b72d43f7d47b13c3\" # v8.0.0",
+      "why": "A mutable tag can be retargeted; a commit SHA cannot.",
+      "recommendation": "Pin the action to a full 40-character commit SHA.",
+      "confidence": 0.9
+    },
+    {
+      "rule": "ci.action_not_pinned",
+      "category": "ci",
+      "severity_hint": "low",
+      "title": "Action not pinned by commit SHA: \"pypa/gh-action-pypi-publish",
+      "path": ".github/workflows/publish.yml",
+      "line_start": 70,
+      "line_end": 70,
+      "snippet": "uses: \"pypa/gh-action-pypi-publish@cef221092ed1bacb1cc03d23a2d87d1d172e277b\" # v1.14.0",
+      "why": "A mutable tag can be retargeted; a commit SHA cannot.",
+      "recommendation": "Pin the action to a full 40-character commit SHA.",
+      "confidence": 0.9
+    },
+    {
+      "rule": "dependencies.unbounded_range",
+      "category": "dependencies",
+      "severity_hint": "low",
+      "title": "Dependency without an upper bound",
+      "path": "pyproject.toml",
+      "line_start": 19,
+      "line_end": 19,
+      "snippet": "\"charset_normalizer>=2,<4\",",
+      "why": "'charset_normalizer>=2,<4' can resolve to a breaking major version on the next install.",
+      "recommendation": "Add an upper bound, or commit a lockfile that pins it.",
+      "confidence": 1.0
+    },
+    {
+      "rule": "dependencies.unbounded_range",
+      "category": "dependencies",
+      "severity_hint": "low",
+      "title": "Dependency without an upper bound",
+      "path": "pyproject.toml",
+      "line_start": 20,
+      "line_end": 20,
+      "snippet": "\"idna>=2.5,<4\",",
+      "why": "'idna>=2.5,<4' can resolve to a breaking major version on the next install.",
+      "recommendation": "Add an upper bound, or commit a lockfile that pins it.",
+      "confidence": 1.0
+    },
+    {
+      "rule": "dependencies.unbounded_range",
+      "category": "dependencies",
+      "severity_hint": "low",
+      "title": "Dependency without an upper bound",
+      "path": "pyproject.toml",
+      "line_start": 21,
+      "line_end": 21,
+      "snippet": "\"urllib3>=1.26,<3\",",
+      "why": "'urllib3>=1.26,<3' can resolve to a breaking major version on the next install.",
+      "recommendation": "Add an upper bound, or commit a lockfile that pins it.",
+      "confidence": 1.0
+    },
+    {
+      "rule": "hygiene.large_file",
+      "category": "hygiene",
+      "severity_hint": "low",
+      "title": "Large file committed (2138 KB)",
+      "path": "ext/requests-logo.ai",
+      "line_start": 1,
+      "line_end": 1,
+      "snippet": "%PDF-1.5",
+      "why": "Large binary or generated files bloat the repository and slow every clone.",
+      "recommendation": "Move the file to release artifacts or Git LFS, or remove it.",
+      "confidence": 0.8
+    }
+  ],
+  "checks": [
+    {
+      "rule": "secrets.none_committed",
+      "passed": true,
+      "detail": "no credential-shaped strings found"
+    },
+    {
+      "rule": "ci.workflow_present",
+      "passed": true,
+      "detail": "8 workflow file(s)"
+    },
+    {
+      "rule": "ci.runs_on_pr",
+      "passed": true,
+      "detail": "pull_request trigger present"
+    },
+    {
+      "rule": "ci.runs_tests",
+      "passed": false,
+      "detail": "test command found"
+    },
+    {
+      "rule": "ci.actions_pinned_by_sha",
+      "passed": false,
+      "detail": "5 action(s) use tags instead of SHAs"
+    },
+    {
+      "rule": "tests.present",
+      "passed": true,
+      "detail": "42 test file(s)"
+    },
+    {
+      "rule": "tests.command_declared",
+      "passed": true,
+      "detail": "test command found in a manifest"
+    },
+    {
+      "rule": "lockfile.pyproject.toml",
+      "passed": false,
+      "detail": "no matching lockfile"
+    },
+    {
+      "rule": "docker.dockerfile_present",
+      "passed": false,
+      "detail": "no Dockerfile in the repository (not applicable)"
+    },
+    {
+      "rule": "license.file_present",
+      "passed": true,
+      "detail": "LICENSE"
+    },
+    {
+      "rule": "license.declared",
+      "passed": true,
+      "detail": "declared: Apache-2.0"
+    },
+    {
+      "rule": "license.matches_declaration",
+      "passed": true,
+      "detail": "file: APACHE, declared: APACHE"
+    },
+    {
+      "rule": "hygiene.no_env_committed",
+      "passed": true,
+      "detail": "no .env file is versioned"
+    },
+    {
+      "rule": "hygiene.gitignore_present",
+      "passed": true,
+      "detail": ".gitignore present"
+    },
+    {
+      "rule": "hygiene.readme_present",
+      "passed": true,
+      "detail": "README present"
+    },
+    {
+      "rule": "dependencies.pyproject_parsed",
+      "passed": true,
+      "detail": "4 direct dependency line(s)"
+    },
+    {
+      "rule": "dependencies.pyproject_reproducible",
+      "passed": false,
+      "detail": "4 range(s) without an upper bound"
+    }
+  ],
+  "invalid_evidence": []
+}

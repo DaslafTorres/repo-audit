@@ -31,6 +31,16 @@ def test_index_uses_posix_paths(snapshot: Snapshot) -> None:
     assert all("\\" not in entry.path for entry in snapshot.files)
 
 
+def test_read_head_is_bounded_even_above_the_file_cap(tmp_path: Path) -> None:
+    (tmp_path / "big.bin").write_bytes(b"a" * 600_000)
+    snapshot = Snapshot(tmp_path)
+
+    with pytest.raises(FileTooLargeError):
+        snapshot.read_bytes("big.bin")
+
+    assert snapshot.read_head("big.bin", max_bytes=1024) == b"a" * 1024
+
+
 @pytest.mark.parametrize("bad", ["../outside.txt", "src/../README.md", "src/../../x"])
 def test_rejects_parent_traversal(snapshot: Snapshot, bad: str) -> None:
     with pytest.raises(PathEscapeError):

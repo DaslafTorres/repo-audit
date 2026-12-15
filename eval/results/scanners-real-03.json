@@ -1,0 +1,122 @@
+{
+  "ok": true,
+  "arm": "scanners",
+  "repo": "real-03",
+  "kind": "real",
+  "source": "https://github.com/pallets/click",
+  "commit": "656c391b60c93f2cb052967f7e9c66a8d678900d",
+  "files": 179,
+  "dataset_sha256": "fdcbb57582a985c61f8228d954661321f321444fa48ea0f425e712948846f4b7",
+  "ground_truth_sha256": "972deeb5bba2437b23b083d5a7e40ed695bca9cf4554577d682d6dd5bffe91fe",
+  "harness": {
+    "version": "day5-v1",
+    "model": "none",
+    "max_completion_tokens": 2048,
+    "max_retries": 2,
+    "max_model_calls": 0,
+    "pause_seconds": 0
+  },
+  "candidates": [
+    {
+      "rule": "hygiene.env_not_ignored",
+      "category": "hygiene",
+      "severity_hint": "medium",
+      "title": ".gitignore does not ignore .env",
+      "path": ".gitignore",
+      "line_start": 1,
+      "line_end": 1,
+      "snippet": ".idea/",
+      "why": "The ignore file exists but does not mention .env, so a local secrets file can be committed.",
+      "recommendation": "Add '.env' and '.env.*' (keeping '!.env.example') to .gitignore.",
+      "confidence": 1.0
+    }
+  ],
+  "checks": [
+    {
+      "rule": "secrets.none_committed",
+      "passed": true,
+      "detail": "no credential-shaped strings found"
+    },
+    {
+      "rule": "ci.workflow_present",
+      "passed": true,
+      "detail": "6 workflow file(s)"
+    },
+    {
+      "rule": "ci.runs_on_pr",
+      "passed": true,
+      "detail": "pull_request trigger present"
+    },
+    {
+      "rule": "ci.runs_tests",
+      "passed": true,
+      "detail": "test command found"
+    },
+    {
+      "rule": "ci.actions_pinned_by_sha",
+      "passed": true,
+      "detail": "0 action(s) use tags instead of SHAs"
+    },
+    {
+      "rule": "tests.present",
+      "passed": true,
+      "detail": "59 test file(s)"
+    },
+    {
+      "rule": "tests.command_declared",
+      "passed": true,
+      "detail": "test command found in a manifest"
+    },
+    {
+      "rule": "lockfile.pyproject.toml",
+      "passed": true,
+      "detail": "locked by uv.lock"
+    },
+    {
+      "rule": "docker.dockerfile_present",
+      "passed": false,
+      "detail": "no Dockerfile in the repository (not applicable)"
+    },
+    {
+      "rule": "license.file_present",
+      "passed": true,
+      "detail": "LICENSE.txt"
+    },
+    {
+      "rule": "license.declared",
+      "passed": true,
+      "detail": "declared: BSD-3-Clause"
+    },
+    {
+      "rule": "license.matches_declaration",
+      "passed": true,
+      "detail": "file: BSD, declared: BSD"
+    },
+    {
+      "rule": "hygiene.no_env_committed",
+      "passed": true,
+      "detail": "no .env file is versioned"
+    },
+    {
+      "rule": "hygiene.gitignore_present",
+      "passed": true,
+      "detail": ".gitignore present"
+    },
+    {
+      "rule": "hygiene.readme_present",
+      "passed": true,
+      "detail": "README present"
+    },
+    {
+      "rule": "dependencies.pyproject_parsed",
+      "passed": true,
+      "detail": "0 direct dependency line(s)"
+    },
+    {
+      "rule": "dependencies.pyproject_reproducible",
+      "passed": true,
+      "detail": "a lockfile pins the resolved versions"
+    }
+  ],
+  "invalid_evidence": []
+}

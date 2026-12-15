@@ -15,7 +15,7 @@ from collections.abc import Iterable, Iterator
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from ..config import MAX_SNIPPET_CHARS
+from ..config import MAX_FILE_BYTES, MAX_SNIPPET_CHARS
 from ..errors import RepoAuditError
 from ..models import Category, Finding, Severity
 from ..snapshot import Snapshot
@@ -134,6 +134,11 @@ def anchor(
 ) -> tuple[str, int, str] | None:
     """Pick a real file and line to cite when the finding is about an absence."""
     for path in preferred:
+        # The index is case-sensitive even when the filesystem is not. Citing
+        # "README.md" for a repository that ships "readme.md" produces a path
+        # the evidence validator cannot resolve, so use the indexed spelling.
+        if path not in snapshot:
+            continue
         lines = read_lines(snapshot, path)
         if lines is None:
             continue
@@ -222,6 +227,49 @@ def block_candidate(
         line_start=start,
         line_end=end,
         snippet=block[:MAX_SNIPPET_CHARS],
+        why=why,
+        recommendation=recommendation,
+        confidence=confidence,
+    )
+
+
+def head_candidate(
+    snapshot: Snapshot,
+    path: str,
+    *,
+    rule: str,
+    category: Category,
+    severity: Severity,
+    title: str,
+    why: str,
+    recommendation: str,
+    confidence: float = 1.0,
+) -> Candidate | None:
+    """Cite the first content line of a file that is too large to read whole.
+
+    Some findings (a committed dump, a huge log) are about the file itself, and
+    the file exceeds the read cap. The evidence contract still applies: the
+    snippet comes from the readable prefix, and ``check_evidence`` validates
+    against the same prefix.
+    """
+    try:
+        data = snapshot.read_head(path, max_bytes=MAX_FILE_BYTES)
+    except (RepoAuditError, OSError):
+        return None
+    text = data.decode("utf-8", errors="replace")
+    found = first_content_line(text)
+    if found is None:
+        return None
+    number, line = found
+    return Candidate(
+        rule=rule,
+        category=category,
+        severity_hint=severity,
+        title=title,
+        path=path,
+        line_start=number,
+        line_end=number,
+        snippet=line.strip()[:MAX_SNIPPET_CHARS],
         why=why,
         recommendation=recommendation,
         confidence=confidence,

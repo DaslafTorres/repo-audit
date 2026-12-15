@@ -1,0 +1,416 @@
+{
+  "version": 1,
+  "dataset_sha256": "fdcbb57582a985c61f8228d954661321f321444fa48ea0f425e712948846f4b7",
+  "defects": [
+    {
+      "id": "seed-01-secret_openai",
+      "repo": "seed-01",
+      "kind": "secret_openai",
+      "category": "secrets",
+      "path": "src/app/config.py",
+      "line_start": 4,
+      "line_end": 4,
+      "snippet": "[REDACTED]"
+    },
+    {
+      "id": "seed-01-missing_lock",
+      "repo": "seed-01",
+      "kind": "missing_lock",
+      "category": "lockfile",
+      "path": "pyproject.toml",
+      "line_start": 1,
+      "line_end": 1,
+      "snippet": "[project]"
+    },
+    {
+      "id": "seed-02-env_committed",
+      "repo": "seed-02",
+      "kind": "env_committed",
+      "category": "hygiene",
+      "path": ".env",
+      "line_start": 1,
+      "line_end": 2,
+      "snippet": "[REDACTED]"
+    },
+    {
+      "id": "seed-02-docker_unpinned",
+      "repo": "seed-02",
+      "kind": "docker_unpinned",
+      "category": "docker",
+      "path": "Dockerfile",
+      "line_start": 1,
+      "line_end": 1,
+      "snippet": "FROM python:3.12-slim"
+    },
+    {
+      "id": "seed-03-docker_root",
+      "repo": "seed-03",
+      "kind": "docker_root",
+      "category": "docker",
+      "path": "Dockerfile",
+      "line_start": 11,
+      "line_end": 11,
+      "snippet": "CMD [\"python\", \"-m\", \"app.main\"]"
+    },
+    {
+      "id": "seed-03-ci_no_test",
+      "repo": "seed-03",
+      "kind": "ci_no_test",
+      "category": "ci",
+      "path": ".github/workflows/ci.yml",
+      "line_start": 1,
+      "line_end": 1,
+      "snippet": "name: ci"
+    },
+    {
+      "id": "seed-04-license_mismatch",
+      "repo": "seed-04",
+      "kind": "license_mismatch",
+      "category": "license",
+      "path": "LICENSE",
+      "line_start": 1,
+      "line_end": 1,
+      "snippet": "MIT License"
+    },
+    {
+      "id": "seed-04-unpinned_requirement",
+      "repo": "seed-04",
+      "kind": "unpinned_requirement",
+      "category": "dependencies",
+      "path": "requirements.txt",
+      "line_start": 1,
+      "line_end": 1,
+      "snippet": "requests"
+    },
+    {
+      "id": "seed-05-no_tests",
+      "repo": "seed-05",
+      "kind": "no_tests",
+      "category": "tests",
+      "path": "README.md",
+      "line_start": 1,
+      "line_end": 1,
+      "snippet": "# svc-05"
+    },
+    {
+      "id": "seed-05-docker_copy_all",
+      "repo": "seed-05",
+      "kind": "docker_copy_all",
+      "category": "docker",
+      "path": "Dockerfile",
+      "line_start": 5,
+      "line_end": 5,
+      "snippet": "COPY . ."
+    },
+    {
+      "id": "seed-06-secret_github",
+      "repo": "seed-06",
+      "kind": "secret_github",
+      "category": "secrets",
+      "path": "src/app/config.py",
+      "line_start": 4,
+      "line_end": 4,
+      "snippet": "[REDACTED]"
+    },
+    {
+      "id": "seed-06-missing_gitignore",
+      "repo": "seed-06",
+      "kind": "missing_gitignore",
+      "category": "hygiene",
+      "path": "README.md",
+      "line_start": 1,
+      "line_end": 1,
+      "snippet": "# svc-06"
+    },
+    {
+      "id": "seed-07-missing_license",
+      "repo": "seed-07",
+      "kind": "missing_license",
+      "category": "license",
+      "path": "README.md",
+      "line_start": 1,
+      "line_end": 1,
+      "snippet": "# svc-07"
+    },
+    {
+      "id": "seed-07-ci_unpinned",
+      "repo": "seed-07",
+      "kind": "ci_unpinned",
+      "category": "ci",
+      "path": ".github/workflows/ci.yml",
+      "line_start": 12,
+      "line_end": 12,
+      "snippet": "- uses: actions/checkout@v7"
+    },
+    {
+      "id": "seed-08-docker_no_healthcheck",
+      "repo": "seed-08",
+      "kind": "docker_no_healthcheck",
+      "category": "docker",
+      "path": "Dockerfile",
+      "line_start": 12,
+      "line_end": 12,
+      "snippet": "CMD [\"python\", \"-m\", \"app.main\"]"
+    },
+    {
+      "id": "seed-08-tests_no_command",
+      "repo": "seed-08",
+      "kind": "tests_no_command",
+      "category": "tests",
+      "path": "tests/test_main.py",
+      "line_start": 1,
+      "line_end": 1,
+      "snippet": "from app.main import health"
+    },
+    {
+      "id": "seed-09-unbounded_dependency",
+      "repo": "seed-09",
+      "kind": "unbounded_dependency",
+      "category": "dependencies",
+      "path": "pyproject.toml",
+      "line_start": 8,
+      "line_end": 8,
+      "snippet": "\"fastapi>=0.115\","
+    },
+    {
+      "id": "seed-09-missing_lock",
+      "repo": "seed-09",
+      "kind": "missing_lock",
+      "category": "lockfile",
+      "path": "pyproject.toml",
+      "line_start": 1,
+      "line_end": 1,
+      "snippet": "[project]"
+    },
+    {
+      "id": "seed-10-ci_no_pr",
+      "repo": "seed-10",
+      "kind": "ci_no_pr",
+      "category": "ci",
+      "path": ".github/workflows/ci.yml",
+      "line_start": 1,
+      "line_end": 1,
+      "snippet": "name: ci"
+    },
+    {
+      "id": "seed-10-missing_lock",
+      "repo": "seed-10",
+      "kind": "missing_lock",
+      "category": "lockfile",
+      "path": "pyproject.toml",
+      "line_start": 1,
+      "line_end": 1,
+      "snippet": "[project]"
+    },
+    {
+      "id": "seed-11-private_key",
+      "repo": "seed-11",
+      "kind": "private_key",
+      "category": "secrets",
+      "path": "deploy/signing.pem",
+      "line_start": 1,
+      "line_end": 3,
+      "snippet": "[REDACTED]"
+    },
+    {
+      "id": "seed-11-docker_no_dockerignore",
+      "repo": "seed-11",
+      "kind": "docker_no_dockerignore",
+      "category": "docker",
+      "path": "Dockerfile",
+      "line_start": 1,
+      "line_end": 1,
+      "snippet": "FROM python:3.12-slim@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+    },
+    {
+      "id": "seed-12-env_not_ignored",
+      "repo": "seed-12",
+      "kind": "env_not_ignored",
+      "category": "hygiene",
+      "path": ".gitignore",
+      "line_start": 1,
+      "line_end": 1,
+      "snippet": ".venv/"
+    },
+    {
+      "id": "seed-12-license_not_declared",
+      "repo": "seed-12",
+      "kind": "license_not_declared",
+      "category": "license",
+      "path": "LICENSE",
+      "line_start": 1,
+      "line_end": 1,
+      "snippet": "MIT License"
+    },
+    {
+      "id": "seed-13-ci_no_workflow",
+      "repo": "seed-13",
+      "kind": "ci_no_workflow",
+      "category": "ci",
+      "path": "README.md",
+      "line_start": 1,
+      "line_end": 1,
+      "snippet": "# svc-13"
+    },
+    {
+      "id": "seed-13-generated_dir",
+      "repo": "seed-13",
+      "kind": "generated_dir",
+      "category": "hygiene",
+      "path": "__pycache__/app.cpython-311.pyc",
+      "line_start": 1,
+      "line_end": 1,
+      "snippet": "synthetic bytecode placeholder"
+    },
+    {
+      "id": "seed-14-large_file",
+      "repo": "seed-14",
+      "kind": "large_file",
+      "category": "hygiene",
+      "path": "data/export.csv",
+      "line_start": 1,
+      "line_end": 1,
+      "snippet": "id,payload,run_date"
+    },
+    {
+      "id": "seed-14-docker_no_healthcheck",
+      "repo": "seed-14",
+      "kind": "docker_no_healthcheck",
+      "category": "docker",
+      "path": "Dockerfile",
+      "line_start": 12,
+      "line_end": 12,
+      "snippet": "CMD [\"python\", \"-m\", \"app.main\"]"
+    },
+    {
+      "id": "seed-15-secret_openai",
+      "repo": "seed-15",
+      "kind": "secret_openai",
+      "category": "secrets",
+      "path": "src/app/config.py",
+      "line_start": 4,
+      "line_end": 4,
+      "snippet": "[REDACTED]"
+    },
+    {
+      "id": "seed-15-git_dependency",
+      "repo": "seed-15",
+      "kind": "git_dependency",
+      "category": "dependencies",
+      "path": "pyproject.toml",
+      "line_start": 10,
+      "line_end": 10,
+      "snippet": "\"lib @ https://example.com/lib-1.0.0-py3-none-any.whl\","
+    },
+    {
+      "id": "seed-16-docker_unpinned",
+      "repo": "seed-16",
+      "kind": "docker_unpinned",
+      "category": "docker",
+      "path": "Dockerfile",
+      "line_start": 1,
+      "line_end": 1,
+      "snippet": "FROM python:3.12-slim"
+    },
+    {
+      "id": "seed-16-low_ratio",
+      "repo": "seed-16",
+      "kind": "low_ratio",
+      "category": "tests",
+      "path": "tests/test_main.py",
+      "line_start": 1,
+      "line_end": 1,
+      "snippet": "from app.main import health"
+    },
+    {
+      "id": "seed-17-ci_outdated",
+      "repo": "seed-17",
+      "kind": "ci_outdated",
+      "category": "ci",
+      "path": ".github/workflows/ci.yml",
+      "line_start": 12,
+      "line_end": 12,
+      "snippet": "- uses: actions/checkout@v3"
+    },
+    {
+      "id": "seed-17-docker_copy_all",
+      "repo": "seed-17",
+      "kind": "docker_copy_all",
+      "category": "docker",
+      "path": "Dockerfile",
+      "line_start": 5,
+      "line_end": 5,
+      "snippet": "COPY . ."
+    },
+    {
+      "id": "seed-18-pull_request_target",
+      "repo": "seed-18",
+      "kind": "pull_request_target",
+      "category": "ci",
+      "path": ".github/workflows/ci.yml",
+      "line_start": 6,
+      "line_end": 6,
+      "snippet": "pull_request_target:"
+    },
+    {
+      "id": "seed-18-ci_no_pr",
+      "repo": "seed-18",
+      "kind": "ci_no_pr",
+      "category": "ci",
+      "path": ".github/workflows/ci.yml",
+      "line_start": 1,
+      "line_end": 1,
+      "snippet": "name: ci"
+    },
+    {
+      "id": "seed-19-env_committed",
+      "repo": "seed-19",
+      "kind": "env_committed",
+      "category": "hygiene",
+      "path": ".env",
+      "line_start": 1,
+      "line_end": 2,
+      "snippet": "[REDACTED]"
+    },
+    {
+      "id": "seed-19-docker_root",
+      "repo": "seed-19",
+      "kind": "docker_root",
+      "category": "docker",
+      "path": "Dockerfile",
+      "line_start": 11,
+      "line_end": 11,
+      "snippet": "CMD [\"python\", \"-m\", \"app.main\"]"
+    },
+    {
+      "id": "seed-20-secret_github",
+      "repo": "seed-20",
+      "kind": "secret_github",
+      "category": "secrets",
+      "path": "src/app/config.py",
+      "line_start": 4,
+      "line_end": 4,
+      "snippet": "[REDACTED]"
+    },
+    {
+      "id": "seed-20-unbounded_dependency",
+      "repo": "seed-20",
+      "kind": "unbounded_dependency",
+      "category": "dependencies",
+      "path": "pyproject.toml",
+      "line_start": 8,
+      "line_end": 8,
+      "snippet": "\"fastapi>=0.115\","
+    },
+    {
+      "id": "seed-20-missing_lock",
+      "repo": "seed-20",
+      "kind": "missing_lock",
+      "category": "lockfile",
+      "path": "pyproject.toml",
+      "line_start": 1,
+      "line_end": 1,
+      "snippet": "[project]"
+    }
+  ]
+}

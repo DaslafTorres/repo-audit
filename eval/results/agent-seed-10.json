@@ -1,0 +1,86 @@
+{
+  "arm": "agent",
+  "repo": "seed-10",
+  "kind": "seeded",
+  "source": "eval/_generated/seed-10",
+  "commit": "384ceb16cd6334618a181492a5f17a16a62d46d3",
+  "files": 11,
+  "dataset_sha256": "fdcbb57582a985c61f8228d954661321f321444fa48ea0f425e712948846f4b7",
+  "ground_truth_sha256": "972deeb5bba2437b23b083d5a7e40ed695bca9cf4554577d682d6dd5bffe91fe",
+  "harness": {
+    "version": "day5-v1",
+    "model": "openai/gpt-oss-120b",
+    "max_completion_tokens": 2048,
+    "max_retries": 2,
+    "max_model_calls": 10,
+    "pause_seconds": 65
+  },
+  "trace": "runs/bench/seed-10-54adc57520.jsonl",
+  "ok": true,
+  "error": null,
+  "report": {
+    "trace_id": "54adc57520",
+    "mode": "live",
+    "source": "eval/_generated/seed-10",
+    "commit": "384ceb16cd6334618a181492a5f17a16a62d46d3",
+    "files": 11,
+    "model": "openai/gpt-oss-120b",
+    "stop_reason": "completed",
+    "partial": false,
+    "findings": [
+      {
+        "category": "lockfile",
+        "severity": "medium",
+        "title": "Missing lockfile for pyproject.toml",
+        "path": "pyproject.toml",
+        "line_start": 7,
+        "line_end": 10,
+        "snippet": "dependencies = [\n    \"fastapi==0.115.0\",\n    \"pydantic==2.9.2\",\n]",
+        "recommendation": "Add a lockfile (e.g., uv.lock, poetry.lock, or Pipfile.lock) to pin exact dependency versions and ensure reproducible builds."
+      },
+      {
+        "category": "ci",
+        "severity": "low",
+        "title": "CI workflow missing pull_request trigger",
+        "path": ".github/workflows/ci.yml",
+        "line_start": 3,
+        "line_end": 5,
+        "snippet": "on:\n  push:\n    branches: [main]",
+        "recommendation": "Include a `pull_request` trigger in the workflow to run CI on PRs, e.g., add `pull_request: { branches: [main] }` under `on:`."
+      }
+    ],
+    "rejected": [],
+    "submitted": 2,
+    "rejected_rate": 0.0,
+    "budget": {
+      "model_calls": 6,
+      "tool_calls": 6,
+      "prompt_tokens": 8993,
+      "context_peak_tokens": 1607,
+      "wall_seconds": 5.891,
+      "max_model_calls": 10,
+      "max_tool_calls": 8,
+      "max_prompt_tokens": 12000,
+      "max_context_tokens": 1800,
+      "max_wall_seconds": 120
+    },
+    "scan": {
+      "candidates": 2,
+      "checks_passed": 18,
+      "checks_total": 20,
+      "by_severity": {
+        "critical": 0,
+        "high": 0,
+        "medium": 1,
+        "low": 1,
+        "info": 0
+      }
+    },
+    "summary": "Audit complete with 2 validated finding(s).",
+    "duration_seconds": 5.609,
+    "trace_path": "C:\\Users\\Graphics\\Desktop\\repo-audit\\runs\\bench\\seed-10-54adc57520.jsonl"
+  },
+  "model_calls": 6,
+  "prompt_tokens": 8993,
+  "wall_seconds": 5.609
+}

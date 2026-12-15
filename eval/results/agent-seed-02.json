@@ -1,0 +1,96 @@
+{
+  "arm": "agent",
+  "repo": "seed-02",
+  "kind": "seeded",
+  "source": "eval/_generated/seed-02",
+  "commit": "717452c77cc4897e86e32fcec10e65ac3db6a1f0",
+  "files": 13,
+  "dataset_sha256": "fdcbb57582a985c61f8228d954661321f321444fa48ea0f425e712948846f4b7",
+  "ground_truth_sha256": "972deeb5bba2437b23b083d5a7e40ed695bca9cf4554577d682d6dd5bffe91fe",
+  "trace": "runs/bench/seed-02-d88cc2ba9f.jsonl",
+  "ok": true,
+  "error": null,
+  "report": {
+    "trace_id": "d88cc2ba9f",
+    "mode": "live",
+    "source": "eval/_generated/seed-02",
+    "commit": "717452c77cc4897e86e32fcec10e65ac3db6a1f0",
+    "files": 13,
+    "model": "openai/gpt-oss-120b",
+    "stop_reason": "completed",
+    "partial": false,
+    "findings": [
+      {
+        "category": "hygiene",
+        "severity": "critical",
+        "title": "Committed .env file contains credentials",
+        "path": ".env",
+        "line_start": 1,
+        "line_end": 1,
+        "snippet": "DATABASE_URL=postgres://billing:[REDACTED]@db.internal:5432/billing",
+        "recommendation": "Remove the .env file from version control, add it to .gitignore, and manage secrets via a secure secret store or environment injection."
+      },
+      {
+        "category": "secrets",
+        "severity": "high",
+        "title": "Hardcoded Stripe secret key in .env",
+        "path": ".env",
+        "line_start": 2,
+        "line_end": 2,
+        "snippet": "STRIPE_SECRET_KEY=sk_live_[REDACTED]",
+        "recommendation": "Rotate the exposed Stripe secret key immediately and store it securely outside of source control, such as in a secret manager or environment variable injection system."
+      },
+      {
+        "category": "docker",
+        "severity": "medium",
+        "title": "Base image tag is mutable",
+        "path": "Dockerfile",
+        "line_start": 1,
+        "line_end": 1,
+        "snippet": "FROM python:3.12-slim",
+        "recommendation": "Pin the base image to a specific digest (e.g., FROM python@sha256:<digest>) to ensure reproducible builds and prevent unexpected changes."
+      }
+    ],
+    "rejected": [],
+    "submitted": 3,
+    "rejected_rate": 0.0,
+    "budget": {
+      "model_calls": 4,
+      "tool_calls": 4,
+      "prompt_tokens": 5967,
+      "context_peak_tokens": 1599,
+      "wall_seconds": 5.234,
+      "max_model_calls": 10,
+      "max_tool_calls": 8,
+      "max_prompt_tokens": 12000,
+      "max_context_tokens": 1800,
+      "max_wall_seconds": 120
+    },
+    "scan": {
+      "candidates": 3,
+      "checks_passed": 17,
+      "checks_total": 20,
+      "by_severity": {
+        "critical": 1,
+        "high": 1,
+        "medium": 1,
+        "low": 0,
+        "info": 0
+      }
+    },
+    "summary": "Audit complete with 3 validated finding(s).",
+    "duration_seconds": 4.672,
+    "trace_path": "C:\\Users\\Graphics\\Desktop\\repo-audit\\runs\\bench\\seed-02-d88cc2ba9f.jsonl"
+  },
+  "model_calls": 4,
+  "prompt_tokens": 5967,
+  "wall_seconds": 4.672,
+  "harness": {
+    "version": "day5-v1",
+    "model": "openai/gpt-oss-120b",
+    "max_completion_tokens": 2048,
+    "max_retries": 1,
+    "max_model_calls": 10,
+    "pause_seconds": 0
+  }
+}

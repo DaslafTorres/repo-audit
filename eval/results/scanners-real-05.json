@@ -1,0 +1,488 @@
+{
+  "ok": true,
+  "arm": "scanners",
+  "repo": "real-05",
+  "kind": "real",
+  "source": "https://github.com/tiangolo/typer",
+  "commit": "2af372f774cbd108a2c00a2511701beaa8101325",
+  "files": 785,
+  "dataset_sha256": "fdcbb57582a985c61f8228d954661321f321444fa48ea0f425e712948846f4b7",
+  "ground_truth_sha256": "972deeb5bba2437b23b083d5a7e40ed695bca9cf4554577d682d6dd5bffe91fe",
+  "harness": {
+    "version": "day5-v1",
+    "model": "none",
+    "max_completion_tokens": 2048,
+    "max_retries": 2,
+    "max_model_calls": 0,
+    "pause_seconds": 0
+  },
+  "candidates": [
+    {
+      "rule": "hygiene.env_committed",
+      "category": "hygiene",
+      "severity_hint": "critical",
+      "title": "Environment file committed to the repository",
+      "path": ".env",
+      "line_start": 1,
+      "line_end": 1,
+      "snippet": "[REDACTED]",
+      "why": "A .env file is versioned; it usually contains live credentials.",
+      "recommendation": "Remove it from history, rotate every value, and keep only a .env.example.",
+      "confidence": 1.0
+    },
+    {
+      "rule": "ci.pull_request_target",
+      "category": "ci",
+      "severity_hint": "high",
+      "title": "Workflow uses pull_request_target",
+      "path": ".github/workflows/add-to-project.yml",
+      "line_start": 4,
+      "line_end": 4,
+      "snippet": "pull_request_target: # zizmor: ignore[dangerous-triggers]",
+      "why": "This trigger runs with repository secrets. Combined with checking out the pull request head it allows code from a fork to execute privileged.",
+      "recommendation": "Use pull_request, or never check out fork code under pull_request_target.",
+      "confidence": 1.0
+    },
+    {
+      "rule": "ci.pull_request_target",
+      "category": "ci",
+      "severity_hint": "high",
+      "title": "Workflow uses pull_request_target",
+      "path": ".github/workflows/conflict.yml",
+      "line_start": 4,
+      "line_end": 4,
+      "snippet": "pull_request_target: # zizmor: ignore[dangerous-triggers]",
+      "why": "This trigger runs with repository secrets. Combined with checking out the pull request head it allows code from a fork to execute privileged.",
+      "recommendation": "Use pull_request, or never check out fork code under pull_request_target.",
+      "confidence": 1.0
+    },
+    {
+      "rule": "ci.pull_request_target",
+      "category": "ci",
+      "severity_hint": "high",
+      "title": "Workflow uses pull_request_target",
+      "path": ".github/workflows/guard-dependencies.yml",
+      "line_start": 4,
+      "line_end": 4,
+      "snippet": "pull_request_target: # zizmor: ignore[dangerous-triggers] -- This workflow only reads context.payload metadata, never checks out PR code",
+      "why": "This trigger runs with repository secrets. Combined with checking out the pull request head it allows code from a fork to execute privileged.",
+      "recommendation": "Use pull_request, or never check out fork code under pull_request_target.",
+      "confidence": 1.0
+    },
+    {
+      "rule": "ci.pull_request_target",
+      "category": "ci",
+      "severity_hint": "high",
+      "title": "Workflow uses pull_request_target",
+      "path": ".github/workflows/issue-manager.yml",
+      "line_start": 12,
+      "line_end": 12,
+      "snippet": "pull_request_target: # zizmor: ignore[dangerous-triggers]",
+      "why": "This trigger runs with repository secrets. Combined with checking out the pull request head it allows code from a fork to execute privileged.",
+      "recommendation": "Use pull_request, or never check out fork code under pull_request_target.",
+      "confidence": 1.0
+    },
+    {
+      "rule": "docker.base_not_pinned",
+      "category": "docker",
+      "severity_hint": "high",
+      "title": "Container base image is not pinned by digest",
+      "path": "scripts/docker/Dockerfile",
+      "line_start": 1,
+      "line_end": 1,
+      "snippet": "FROM python:latest",
+      "why": "'python:latest' can change without notice; a tag is mutable, a digest is not.",
+      "recommendation": "Pin the image as name:tag@sha256:<digest> and update it deliberately.",
+      "confidence": 1.0
+    },
+    {
+      "rule": "docker.no_user",
+      "category": "docker",
+      "severity_hint": "high",
+      "title": "Container runs as root",
+      "path": "scripts/docker/Dockerfile",
+      "line_start": 1,
+      "line_end": 1,
+      "snippet": "FROM python:latest",
+      "why": "No USER instruction: the process keeps the default root user inside the image.",
+      "recommendation": "Create a non-root user and switch to it before CMD/ENTRYPOINT.",
+      "confidence": 1.0
+    },
+    {
+      "rule": "ci.no_test_step",
+      "category": "ci",
+      "severity_hint": "medium",
+      "title": "CI does not appear to run tests",
+      "path": ".github/workflows/add-to-project.yml",
+      "line_start": 1,
+      "line_end": 1,
+      "snippet": "name: Add to Project",
+      "why": "No test command (pytest, npm test, go test, cargo test...) was found in the workflows.",
+      "recommendation": "Add a step that runs the test suite.",
+      "confidence": 1.0
+    },
+    {
+      "rule": "hygiene.env_not_ignored",
+      "category": "hygiene",
+      "severity_hint": "medium",
+      "title": ".gitignore does not ignore .env",
+      "path": ".gitignore",
+      "line_start": 1,
+      "line_end": 1,
+      "snippet": ".vscode",
+      "why": "The ignore file exists but does not mention .env, so a local secrets file can be committed.",
+      "recommendation": "Add '.env' and '.env.*' (keeping '!.env.example') to .gitignore.",
+      "confidence": 1.0
+    },
+    {
+      "rule": "ci.action_not_pinned",
+      "category": "ci",
+      "severity_hint": "low",
+      "title": "Action not pinned by commit SHA: actions/add-to-project",
+      "path": ".github/workflows/add-to-project.yml",
+      "line_start": 18,
+      "line_end": 18,
+      "snippet": "- uses: actions/add-to-project@v2.0.1",
+      "why": "A mutable tag can be retargeted; a commit SHA cannot.",
+      "recommendation": "Pin the action to a full 40-character commit SHA.",
+      "confidence": 0.9
+    },
+    {
+      "rule": "ci.action_not_pinned",
+      "category": "ci",
+      "severity_hint": "low",
+      "title": "Action not pinned by commit SHA: actions/checkout",
+      "path": ".github/workflows/build-docs.yml",
+      "line_start": 20,
+      "line_end": 20,
+      "snippet": "- uses: actions/checkout@v7.0.1",
+      "why": "A mutable tag can be retargeted; a commit SHA cannot.",
+      "recommendation": "Pin the action to a full 40-character commit SHA.",
+      "confidence": 0.9
+    },
+    {
+      "rule": "ci.action_not_pinned",
+      "category": "ci",
+      "severity_hint": "low",
+      "title": "Action not pinned by commit SHA: dorny/paths-filter",
+      "path": ".github/workflows/build-docs.yml",
+      "line_start": 24,
+      "line_end": 24,
+      "snippet": "- uses: dorny/paths-filter@v4.0.3",
+      "why": "A mutable tag can be retargeted; a commit SHA cannot.",
+      "recommendation": "Pin the action to a full 40-character commit SHA.",
+      "confidence": 0.9
+    },
+    {
+      "rule": "ci.action_not_pinned",
+      "category": "ci",
+      "severity_hint": "low",
+      "title": "Action not pinned by commit SHA: actions/setup-python",
+      "path": ".github/workflows/build-docs.yml",
+      "line_start": 55,
+      "line_end": 55,
+      "snippet": "uses: actions/setup-python@v7.1.0",
+      "why": "A mutable tag can be retargeted; a commit SHA cannot.",
+      "recommendation": "Pin the action to a full 40-character commit SHA.",
+      "confidence": 0.9
+    },
+    {
+      "rule": "ci.action_not_pinned",
+      "category": "ci",
+      "severity_hint": "low",
+      "title": "Action not pinned by commit SHA: astral-sh/setup-uv",
+      "path": ".github/workflows/build-docs.yml",
+      "line_start": 59,
+      "line_end": 59,
+      "snippet": "uses: astral-sh/setup-uv@v10.4.0",
+      "why": "A mutable tag can be retargeted; a commit SHA cannot.",
+      "recommendation": "Pin the action to a full 40-character commit SHA.",
+      "confidence": 0.9
+    },
+    {
+      "rule": "ci.action_not_pinned",
+      "category": "ci",
+      "severity_hint": "low",
+      "title": "Action not pinned by commit SHA: actions/upload-artifact",
+      "path": ".github/workflows/build-docs.yml",
+      "line_start": 70,
+      "line_end": 70,
+      "snippet": "- uses: actions/upload-artifact@v7.0.2",
+      "why": "A mutable tag can be retargeted; a commit SHA cannot.",
+      "recommendation": "Pin the action to a full 40-character commit SHA.",
+      "confidence": 0.9
+    },
+    {
+      "rule": "ci.action_not_pinned",
+      "category": "ci",
+      "severity_hint": "low",
+      "title": "Action not pinned by commit SHA: re-actors/alls-green",
+      "path": ".github/workflows/build-docs.yml",
+      "line_start": 85,
+      "line_end": 85,
+      "snippet": "uses: re-actors/alls-green@v1.3.0",
+      "why": "A mutable tag can be retargeted; a commit SHA cannot.",
+      "recommendation": "Pin the action to a full 40-character commit SHA.",
+      "confidence": 0.9
+    },
+    {
+      "rule": "ci.action_not_pinned",
+      "category": "ci",
+      "severity_hint": "low",
+      "title": "Action not pinned by commit SHA: tiangolo/pr-submit",
+      "path": ".github/workflows/bump-pre-commit-hooks.yml",
+      "line_start": 41,
+      "line_end": 41,
+      "snippet": "uses: tiangolo/pr-submit@0.0.1",
+      "why": "A mutable tag can be retargeted; a commit SHA cannot.",
+      "recommendation": "Pin the action to a full 40-character commit SHA.",
+      "confidence": 0.9
+    },
+    {
+      "rule": "ci.action_not_pinned",
+      "category": "ci",
+      "severity_hint": "low",
+      "title": "Action not pinned by commit SHA: eps1lon/actions-label-merge-conflict",
+      "path": ".github/workflows/conflict.yml",
+      "line_start": 18,
+      "line_end": 18,
+      "snippet": "uses: eps1lon/actions-label-merge-conflict@v3.1.0",
+      "why": "A mutable tag can be retargeted; a commit SHA cannot.",
+      "recommendation": "Pin the action to a full 40-character commit SHA.",
+      "confidence": 0.9
+    },
+    {
+      "rule": "ci.action_not_pinned",
+      "category": "ci",
+      "severity_hint": "low",
+      "title": "Action not pinned by commit SHA: tiangolo/artifact-viewer",
+      "path": ".github/workflows/coverage-status.yml",
+      "line_start": 19,
+      "line_end": 19,
+      "snippet": "- uses: tiangolo/artifact-viewer@0.0.1",
+      "why": "A mutable tag can be retargeted; a commit SHA cannot.",
+      "recommendation": "Pin the action to a full 40-character commit SHA.",
+      "confidence": 0.9
+    },
+    {
+      "rule": "ci.action_not_pinned",
+      "category": "ci",
+      "severity_hint": "low",
+      "title": "Action not pinned by commit SHA: actions/download-artifact",
+      "path": ".github/workflows/deploy-docs.yml",
+      "line_start": 50,
+      "line_end": 50,
+      "snippet": "- uses: actions/download-artifact@v8.0.2",
+      "why": "A mutable tag can be retargeted; a commit SHA cannot.",
+      "recommendation": "Pin the action to a full 40-character commit SHA.",
+      "confidence": 0.9
+    },
+    {
+      "rule": "ci.action_not_pinned",
+      "category": "ci",
+      "severity_hint": "low",
+      "title": "Action not pinned by commit SHA: cloudflare/wrangler-action",
+      "path": ".github/workflows/deploy-docs.yml",
+      "line_start": 64,
+      "line_end": 64,
+      "snippet": "uses: cloudflare/wrangler-action@v4.1.3",
+      "why": "A mutable tag can be retargeted; a commit SHA cannot.",
+      "recommendation": "Pin the action to a full 40-character commit SHA.",
+      "confidence": 0.9
+    },
+    {
+      "rule": "ci.action_not_pinned",
+      "category": "ci",
+      "severity_hint": "low",
+      "title": "Action not pinned by commit SHA: actions/github-script",
+      "path": ".github/workflows/guard-dependencies.yml",
+      "line_start": 20,
+      "line_end": 20,
+      "snippet": "uses: actions/github-script@v9.0.0",
+      "why": "A mutable tag can be retargeted; a commit SHA cannot.",
+      "recommendation": "Pin the action to a full 40-character commit SHA.",
+      "confidence": 0.9
+    },
+    {
+      "rule": "ci.action_not_pinned",
+      "category": "ci",
+      "severity_hint": "low",
+      "title": "Action not pinned by commit SHA: tiangolo/issue-manager",
+      "path": ".github/workflows/issue-manager.yml",
+      "line_start": 32,
+      "line_end": 32,
+      "snippet": "- uses: tiangolo/issue-manager@0.8.1",
+      "why": "A mutable tag can be retargeted; a commit SHA cannot.",
+      "recommendation": "Pin the action to a full 40-character commit SHA.",
+      "confidence": 0.9
+    },
+    {
+      "rule": "ci.action_not_pinned",
+      "category": "ci",
+      "severity_hint": "low",
+      "title": "Action not pinned by commit SHA: tiangolo/pr-push",
+      "path": ".github/workflows/pre-commit.yml",
+      "line_start": 69,
+      "line_end": 69,
+      "snippet": "uses: tiangolo/pr-push@0.0.4",
+      "why": "A mutable tag can be retargeted; a commit SHA cannot.",
+      "recommendation": "Pin the action to a full 40-character commit SHA.",
+      "confidence": 0.9
+    },
+    {
+      "rule": "ci.action_not_pinned",
+      "category": "ci",
+      "severity_hint": "low",
+      "title": "Action not pinned by commit SHA: pre-commit-ci/lite-action",
+      "path": ".github/workflows/pre-commit.yml",
+      "line_start": 85,
+      "line_end": 85,
+      "snippet": "- uses: pre-commit-ci/lite-action@v1.2.0",
+      "why": "A mutable tag can be retargeted; a commit SHA cannot.",
+      "recommendation": "Pin the action to a full 40-character commit SHA.",
+      "confidence": 0.9
+    },
+    {
+      "rule": "ci.action_not_pinned",
+      "category": "ci",
+      "severity_hint": "low",
+      "title": "Action not pinned by commit SHA: zizmorcore/zizmor-action",
+      "path": ".github/workflows/zizmor.yml",
+      "line_start": 25,
+      "line_end": 25,
+      "snippet": "uses: zizmorcore/zizmor-action@v0.9.2",
+      "why": "A mutable tag can be retargeted; a commit SHA cannot.",
+      "recommendation": "Pin the action to a full 40-character commit SHA.",
+      "confidence": 0.9
+    },
+    {
+      "rule": "docker.no_healthcheck",
+      "category": "docker",
+      "severity_hint": "low",
+      "title": "No HEALTHCHECK",
+      "path": "scripts/docker/Dockerfile",
+      "line_start": 1,
+      "line_end": 1,
+      "snippet": "FROM python:latest",
+      "why": "Without a healthcheck the orchestrator cannot tell a hung process from a healthy one.",
+      "recommendation": "Add a HEALTHCHECK that hits a cheap local endpoint.",
+      "confidence": 1.0
+    },
+    {
+      "rule": "docker.no_dockerignore",
+      "category": "docker",
+      "severity_hint": "low",
+      "title": "No .dockerignore",
+      "path": "scripts/docker/Dockerfile",
+      "line_start": 1,
+      "line_end": 1,
+      "snippet": "FROM python:latest",
+      "why": "The build context includes .git, virtualenvs and local secrets.",
+      "recommendation": "Add a .dockerignore covering .git, .venv, caches and .env.",
+      "confidence": 1.0
+    }
+  ],
+  "checks": [
+    {
+      "rule": "secrets.none_committed",
+      "passed": true,
+      "detail": "no credential-shaped strings found"
+    },
+    {
+      "rule": "ci.workflow_present",
+      "passed": true,
+      "detail": "16 workflow file(s)"
+    },
+    {
+      "rule": "ci.runs_on_pr",
+      "passed": true,
+      "detail": "pull_request trigger present"
+    },
+    {
+      "rule": "ci.runs_tests",
+      "passed": false,
+      "detail": "test command found"
+    },
+    {
+      "rule": "ci.actions_pinned_by_sha",
+      "passed": false,
+      "detail": "17 action(s) use tags instead of SHAs"
+    },
+    {
+      "rule": "tests.present",
+      "passed": true,
+      "detail": "308 test file(s)"
+    },
+    {
+      "rule": "tests.command_declared",
+      "passed": true,
+      "detail": "test command found in a manifest"
+    },
+    {
+      "rule": "lockfile.pyproject.toml",
+      "passed": true,
+      "detail": "locked by uv.lock"
+    },
+    {
+      "rule": "docker.base_pinned",
+      "passed": false,
+      "detail": "1 FROM instruction(s) inspected"
+    },
+    {
+      "rule": "docker.non_root",
+      "passed": false,
+      "detail": "no USER instruction"
+    },
+    {
+      "rule": "docker.healthcheck",
+      "passed": false,
+      "detail": "no HEALTHCHECK"
+    },
+    {
+      "rule": "docker.dockerignore",
+      "passed": false,
+      "detail": ".dockerignore present"
+    },
+    {
+      "rule": "license.file_present",
+      "passed": true,
+      "detail": "LICENSE"
+    },
+    {
+      "rule": "license.declared",
+      "passed": true,
+      "detail": "declared: MIT"
+    },
+    {
+      "rule": "license.matches_declaration",
+      "passed": true,
+      "detail": "file: MIT, declared: MIT"
+    },
+    {
+      "rule": "hygiene.no_env_committed",
+      "passed": false,
+      "detail": "1 env file(s)"
+    },
+    {
+      "rule": "hygiene.gitignore_present",
+      "passed": true,
+      "detail": ".gitignore present"
+    },
+    {
+      "rule": "hygiene.readme_present",
+      "passed": true,
+      "detail": "README present"
+    },
+    {
+      "rule": "dependencies.pyproject_parsed",
+      "passed": true,
+      "detail": "4 direct dependency line(s)"
+    },
+    {
+      "rule": "dependencies.pyproject_reproducible",
+      "passed": true,
+      "detail": "a lockfile pins the resolved versions"
+    }
+  ],
+  "invalid_evidence": []
+}

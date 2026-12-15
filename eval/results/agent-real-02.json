@@ -1,0 +1,65 @@
+{
+  "arm": "agent",
+  "repo": "real-02",
+  "kind": "real",
+  "source": "https://github.com/DaslafTorres/criptolex-cl",
+  "commit": "be29f2e3ec1d1e476890a841b2e39322a6122cf8",
+  "files": 43,
+  "dataset_sha256": "fdcbb57582a985c61f8228d954661321f321444fa48ea0f425e712948846f4b7",
+  "ground_truth_sha256": "972deeb5bba2437b23b083d5a7e40ed695bca9cf4554577d682d6dd5bffe91fe",
+  "harness": {
+    "version": "day5-v1",
+    "model": "openai/gpt-oss-120b",
+    "max_completion_tokens": 2048,
+    "max_retries": 2,
+    "max_model_calls": 4,
+    "pause_seconds": 65
+  },
+  "trace": "runs/bench/real-02-f5e6352f17.jsonl",
+  "ok": true,
+  "error": null,
+  "report": {
+    "trace_id": "f5e6352f17",
+    "mode": "live",
+    "source": "https://github.com/DaslafTorres/criptolex-cl",
+    "commit": "be29f2e3ec1d1e476890a841b2e39322a6122cf8",
+    "files": 43,
+    "model": "openai/gpt-oss-120b",
+    "stop_reason": "max_model_calls",
+    "partial": true,
+    "findings": [],
+    "rejected": [],
+    "submitted": 0,
+    "rejected_rate": 0.0,
+    "budget": {
+      "model_calls": 4,
+      "tool_calls": 4,
+      "prompt_tokens": 6944,
+      "context_peak_tokens": 1703,
+      "wall_seconds": 6.875,
+      "max_model_calls": 4,
+      "max_tool_calls": 8,
+      "max_prompt_tokens": 12000,
+      "max_context_tokens": 1800,
+      "max_wall_seconds": 120
+    },
+    "scan": {
+      "candidates": 9,
+      "checks_passed": 18,
+      "checks_total": 20,
+      "by_severity": {
+        "critical": 0,
+        "high": 0,
+        "medium": 3,
+        "low": 6,
+        "info": 0
+      }
+    },
+    "summary": "Partial report: the run stopped because of max_model_calls.",
+    "duration_seconds": 6.359,
+    "trace_path": "C:\\Users\\Graphics\\Desktop\\repo-audit\\runs\\bench\\real-02-f5e6352f17.jsonl"
+  },
+  "model_calls": 4,
+  "prompt_tokens": 6944,
+  "wall_seconds": 6.359
+}

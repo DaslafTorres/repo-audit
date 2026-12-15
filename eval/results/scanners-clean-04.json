@@ -1,0 +1,239 @@
+{
+  "ok": true,
+  "arm": "scanners",
+  "repo": "clean-04",
+  "kind": "clean",
+  "source": "https://github.com/pytest-dev/iniconfig",
+  "commit": "9ca67e309af254ff7b6ff0622fb4b1cd9d227551",
+  "files": 18,
+  "dataset_sha256": "fdcbb57582a985c61f8228d954661321f321444fa48ea0f425e712948846f4b7",
+  "ground_truth_sha256": "972deeb5bba2437b23b083d5a7e40ed695bca9cf4554577d682d6dd5bffe91fe",
+  "harness": {
+    "version": "day5-v1",
+    "model": "none",
+    "max_completion_tokens": 2048,
+    "max_retries": 2,
+    "max_model_calls": 0,
+    "pause_seconds": 0
+  },
+  "candidates": [
+    {
+      "rule": "ci.outdated_action",
+      "category": "ci",
+      "severity_hint": "medium",
+      "title": "Outdated action major version: actions/checkout@v4",
+      "path": ".github/workflows/test.yml",
+      "line_start": 16,
+      "line_end": 16,
+      "snippet": "- uses: actions/checkout@v4",
+      "why": "The current major version is v7.",
+      "recommendation": "Upgrade to actions/checkout@v7 and pin it by commit SHA.",
+      "confidence": 1.0
+    },
+    {
+      "rule": "ci.outdated_action",
+      "category": "ci",
+      "severity_hint": "medium",
+      "title": "Outdated action major version: astral-sh/setup-uv@v7",
+      "path": ".github/workflows/test.yml",
+      "line_start": 63,
+      "line_end": 63,
+      "snippet": "uses: astral-sh/setup-uv@v7",
+      "why": "The current major version is v10.",
+      "recommendation": "Upgrade to astral-sh/setup-uv@v10 and pin it by commit SHA.",
+      "confidence": 1.0
+    },
+    {
+      "rule": "hygiene.env_not_ignored",
+      "category": "hygiene",
+      "severity_hint": "medium",
+      "title": ".gitignore does not ignore .env",
+      "path": ".gitignore",
+      "line_start": 1,
+      "line_end": 1,
+      "snippet": "*.egg-info",
+      "why": "The ignore file exists but does not mention .env, so a local secrets file can be committed.",
+      "recommendation": "Add '.env' and '.env.*' (keeping '!.env.example') to .gitignore.",
+      "confidence": 1.0
+    },
+    {
+      "rule": "ci.no_pull_request_trigger",
+      "category": "ci",
+      "severity_hint": "low",
+      "title": "CI does not run on pull requests",
+      "path": ".github/workflows/test.yml",
+      "line_start": 1,
+      "line_end": 1,
+      "snippet": "name: test",
+      "why": "Without a pull_request trigger, changes are merged without automated checks.",
+      "recommendation": "Add 'pull_request:' to the workflow triggers.",
+      "confidence": 1.0
+    },
+    {
+      "rule": "ci.action_not_pinned",
+      "category": "ci",
+      "severity_hint": "low",
+      "title": "Action not pinned by commit SHA: actions/checkout",
+      "path": ".github/workflows/test.yml",
+      "line_start": 16,
+      "line_end": 16,
+      "snippet": "- uses: actions/checkout@v4",
+      "why": "A mutable tag can be retargeted; a commit SHA cannot.",
+      "recommendation": "Pin the action to a full 40-character commit SHA.",
+      "confidence": 0.9
+    },
+    {
+      "rule": "ci.action_not_pinned",
+      "category": "ci",
+      "severity_hint": "low",
+      "title": "Action not pinned by commit SHA: hynek/build-and-inspect-python-package",
+      "path": ".github/workflows/test.yml",
+      "line_start": 22,
+      "line_end": 22,
+      "snippet": "uses: hynek/build-and-inspect-python-package@v2",
+      "why": "A mutable tag can be retargeted; a commit SHA cannot.",
+      "recommendation": "Pin the action to a full 40-character commit SHA.",
+      "confidence": 0.9
+    },
+    {
+      "rule": "ci.action_not_pinned",
+      "category": "ci",
+      "severity_hint": "low",
+      "title": "Action not pinned by commit SHA: actions/download-artifact",
+      "path": ".github/workflows/test.yml",
+      "line_start": 51,
+      "line_end": 51,
+      "snippet": "uses: actions/download-artifact@v4",
+      "why": "A mutable tag can be retargeted; a commit SHA cannot.",
+      "recommendation": "Pin the action to a full 40-character commit SHA.",
+      "confidence": 0.9
+    },
+    {
+      "rule": "ci.action_not_pinned",
+      "category": "ci",
+      "severity_hint": "low",
+      "title": "Action not pinned by commit SHA: astral-sh/setup-uv",
+      "path": ".github/workflows/test.yml",
+      "line_start": 63,
+      "line_end": 63,
+      "snippet": "uses: astral-sh/setup-uv@v7",
+      "why": "A mutable tag can be retargeted; a commit SHA cannot.",
+      "recommendation": "Pin the action to a full 40-character commit SHA.",
+      "confidence": 0.9
+    },
+    {
+      "rule": "ci.action_not_pinned",
+      "category": "ci",
+      "severity_hint": "low",
+      "title": "Action not pinned by commit SHA: softprops/action-gh-release",
+      "path": ".github/workflows/test.yml",
+      "line_start": 93,
+      "line_end": 93,
+      "snippet": "uses: softprops/action-gh-release@v2",
+      "why": "A mutable tag can be retargeted; a commit SHA cannot.",
+      "recommendation": "Pin the action to a full 40-character commit SHA.",
+      "confidence": 0.9
+    },
+    {
+      "rule": "ci.action_not_pinned",
+      "category": "ci",
+      "severity_hint": "low",
+      "title": "Action not pinned by commit SHA: pypa/gh-action-pypi-publish",
+      "path": ".github/workflows/test.yml",
+      "line_start": 117,
+      "line_end": 117,
+      "snippet": "uses: pypa/gh-action-pypi-publish@release/v1",
+      "why": "A mutable tag can be retargeted; a commit SHA cannot.",
+      "recommendation": "Pin the action to a full 40-character commit SHA.",
+      "confidence": 0.9
+    }
+  ],
+  "checks": [
+    {
+      "rule": "secrets.none_committed",
+      "passed": true,
+      "detail": "no credential-shaped strings found"
+    },
+    {
+      "rule": "ci.workflow_present",
+      "passed": true,
+      "detail": "1 workflow file(s)"
+    },
+    {
+      "rule": "ci.runs_on_pr",
+      "passed": false,
+      "detail": "pull_request trigger present"
+    },
+    {
+      "rule": "ci.runs_tests",
+      "passed": true,
+      "detail": "test command found"
+    },
+    {
+      "rule": "ci.actions_pinned_by_sha",
+      "passed": false,
+      "detail": "6 action(s) use tags instead of SHAs"
+    },
+    {
+      "rule": "tests.present",
+      "passed": true,
+      "detail": "3 test file(s)"
+    },
+    {
+      "rule": "tests.command_declared",
+      "passed": true,
+      "detail": "test command found in a manifest"
+    },
+    {
+      "rule": "lockfile.pyproject.toml",
+      "passed": true,
+      "detail": "locked by uv.lock"
+    },
+    {
+      "rule": "docker.dockerfile_present",
+      "passed": false,
+      "detail": "no Dockerfile in the repository (not applicable)"
+    },
+    {
+      "rule": "license.file_present",
+      "passed": true,
+      "detail": "LICENSE"
+    },
+    {
+      "rule": "license.declared",
+      "passed": true,
+      "detail": "declared: MIT"
+    },
+    {
+      "rule": "license.matches_declaration",
+      "passed": true,
+      "detail": "file: MIT, declared: MIT"
+    },
+    {
+      "rule": "hygiene.no_env_committed",
+      "passed": true,
+      "detail": "no .env file is versioned"
+    },
+    {
+      "rule": "hygiene.gitignore_present",
+      "passed": true,
+      "detail": ".gitignore present"
+    },
+    {
+      "rule": "hygiene.readme_present",
+      "passed": true,
+      "detail": "README present"
+    },
+    {
+      "rule": "dependencies.pyproject_parsed",
+      "passed": true,
+      "detail": "0 direct dependency line(s)"
+    },
+    {
+      "rule": "dependencies.pyproject_reproducible",
+      "passed": true,
+      "detail": "a lockfile pins the resolved versions"
+    }
+  ],
+  "invalid_evidence": []
+}

@@ -35,6 +35,23 @@ def test_flags_committed_cache_directory(tmp_path: Path) -> None:
     assert "hygiene.generated_dir_committed" in rules(build_dirty_repo(tmp_path / "dirty"))
 
 
+def test_flags_large_file_above_the_read_cap(tmp_path: Path) -> None:
+    from repo_audit.evidence import check_evidence
+
+    root = build_minimal(tmp_path / "repo")
+    write_file(root, "data/dump.csv", "id,payload\n" + "x" * 1_200_000)
+    snapshot = Snapshot(root)
+
+    candidates = [
+        candidate
+        for candidate in hygiene.scan(snapshot).candidates
+        if candidate.rule == "hygiene.large_file"
+    ]
+
+    assert candidates, "a file above 1 MB must be reported even when it cannot be read whole"
+    assert check_evidence(candidates[0].to_finding(), snapshot).ok is True
+
+
 def test_flags_os_metadata_file(tmp_path: Path) -> None:
     root = build_minimal(tmp_path / "repo")
     write_file(root, ".DS_Store", "junk")
