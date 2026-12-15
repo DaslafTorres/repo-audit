@@ -387,7 +387,7 @@ tests/           generated fixtures, no committed .git directories
 
 ## Tests
 
-`uv run pytest` runs 258 tests without network or an API key: 257 pass and 1 is skipped
+`uv run pytest` runs 263 tests without network or an API key: 262 pass and 1 is skipped
 when the host cannot create symlinks. The API tests use `TestClient`, a scripted model
 client and SQLite in `tmp_path`; the replay tests stream the committed trace; the benchmark
 tests cover the matching rules, the dataset contract and the metric aggregation.

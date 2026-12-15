@@ -3,7 +3,7 @@
 - dataset: `fdcbb57582a985c6`
 - ground truth: `972deeb5bba2437b`
 - defects: 41
-- generated: 2026-12-15T11:35:44+00:00
+- generated: 2026-12-15T13:39:52+00:00
 
 ## agent
 
@@ -13,8 +13,9 @@
 | reported audits | 11 reported, 5 never called submit_findings |
 | recall | 72.2% (13/18) |
 | precision | 100.0% (TP 22, FP 0, uncertain 0, unlabelled 0) |
+| adjudicated by hand | 8 findings (see `eval/adjudication.csv`) |
 | rejected rate | 0.0% (0/22) |
-| findings | 22 accepted, 1 duplicate, 4 unmatched |
+| findings | 22 accepted, 1 duplicate, 4 unmatched (no ground-truth match under the pre-registered rule) |
 | model calls | 86 total, p50 5.0, p95 8.0 |
 | prompt tokens | 128316 total, p50 7735.5, p95 11634.25 |
 | wall seconds | 101.52 total, p50 6.21, p95 9.51 |
@@ -53,7 +54,7 @@ Anchor-adjusted recall (post-hoc, not the headline): 94.4% (17/18). A finding th
 | recall | 100.0% (41/41) |
 | precision | not adjudicated (scanner arm) |
 | rejected rate | n/a (0/0) |
-| findings | 125 accepted, 3 duplicate, 0 unmatched |
+| findings | 125 accepted, 3 duplicate, 0 unmatched (no ground-truth match under the pre-registered rule) |
 | model calls | 0 total, p50 None, p95 None |
 | prompt tokens | 0 total, p50 None, p95 None |
 | wall seconds | 0 total, p50 None, p95 None |

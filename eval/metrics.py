@@ -166,12 +166,17 @@ def build_summary(
     for arm in ("agent", "scanners"):
         arm_results = [result for result in results if result.arm == arm]
         if arm_results:
-            summary["arms"][arm] = evaluate(
+            data = evaluate(
                 defects,
                 arm_results,
                 labels=labels,
                 defect_links=defect_links if arm == "agent" else None,
             )
+            # The markdown table flattens the per-category recall; the JSON
+            # keeps it under the recall block. The split happens here so any
+            # summary built by this function can be rendered.
+            data["rows_by_category"] = data["recall"].pop("by_category")
+            summary["arms"][arm] = data
     return summary
 
 
@@ -211,6 +216,10 @@ def render_markdown(summary: dict[str, Any]) -> str:
                 f"uncertain {precision['uncertain']}, "
                 f"unlabelled {precision['unlabelled']}) |"
             )
+            lines.append(
+                f"| adjudicated by hand | {precision['adjudicable']} findings "
+                "(see `eval/adjudication.csv`) |"
+            )
         else:
             lines.append("| precision | not adjudicated (scanner arm) |")
         lines += [
@@ -218,7 +227,8 @@ def render_markdown(summary: dict[str, Any]) -> str:
             f"({data['rejection']['rejected']}/{data['rejection']['submitted']}) |",
             f"| findings | {data['findings']['accepted']} accepted, "
             f"{data['findings']['duplicates']} duplicate, "
-            f"{data['findings']['unmatched']} unmatched |",
+            f"{data['findings']['unmatched']} unmatched "
+            "(no ground-truth match under the pre-registered rule) |",
             f"| model calls | {data['cost']['model_calls']} total, "
             f"p50 {data['cost']['calls']['p50']}, p95 {data['cost']['calls']['p95']} |",
             f"| prompt tokens | {data['cost']['prompt_tokens']} total, "
@@ -299,8 +309,6 @@ def main(argv: list[str] | None = None) -> int:
     labels = load_labels()
     defect_links = load_defect_links()
     summary = build_summary(results, defects, labels, defect_links)
-    for _arm, data in summary["arms"].items():
-        data["rows_by_category"] = data["recall"].pop("by_category")
 
     SUMMARY_JSON.parent.mkdir(parents=True, exist_ok=True)
     SUMMARY_JSON.write_text(
