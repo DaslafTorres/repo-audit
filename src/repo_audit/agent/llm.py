@@ -45,6 +45,7 @@ class LLMClient(Protocol):
         tools: list[dict[str, Any]],
         *,
         timeout: float,
+        tool_choice: str | dict[str, Any] = "auto",
     ) -> ModelResponse: ...
 
 
@@ -80,6 +81,7 @@ class GroqClient:
         tools: list[dict[str, Any]],
         *,
         timeout: float,
+        tool_choice: str | dict[str, Any] = "auto",
     ) -> ModelResponse:
         import groq
 
@@ -102,7 +104,7 @@ class GroqClient:
                     model=self.model,
                     messages=messages,  # type: ignore[arg-type]
                     tools=tools,  # type: ignore[arg-type]
-                    tool_choice="auto",
+                    tool_choice=tool_choice,  # type: ignore[arg-type]
                     temperature=self.temperature,
                     max_tokens=self.max_tokens,
                     timeout=max(0.1, remaining),

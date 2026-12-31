@@ -1,0 +1,13 @@
+{
+  "arm": "agent",
+  "finished_at": "20261231T031455Z",
+  "dataset_sha256": "fdcbb57582a985c61f8228d954661321f321444fa48ea0f425e712948846f4b7",
+  "max_calls": 8,
+  "totals": {
+    "calls": 7,
+    "tokens": 11175,
+    "seconds": 4.625,
+    "findings": 0,
+    "errors": 0
+  }
+}

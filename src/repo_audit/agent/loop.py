@@ -25,7 +25,7 @@ from ..tools.git_info import git_info
 from .budget import BudgetTracker, StopReason
 from .compaction import Turn, build_prompt
 from .llm import LLMClient
-from .prompt import SYSTEM_PROMPT, build_task, prompt_content
+from .prompt import V2_MAX_INVESTIGATIVE_CALLS, build_task, prompt_content, system_prompt
 from .report import AuditReport, BudgetUsage, RejectedFinding, ScanSummary
 from .trace import JsonlTrace, MemoryTrace, TraceSink, new_trace_id
 
@@ -42,6 +42,7 @@ class AuditSession:
     trace: TraceSink | None = None
     clock: Callable[[], float] = time.monotonic
     trace_id: str = field(default_factory=new_trace_id)
+    prompt_variant: str = "v1"
     report: AuditReport | None = field(default=None, init=False)
     _tracker: BudgetTracker = field(init=False, repr=False)
     _trace: TraceSink = field(init=False, repr=False)
@@ -135,9 +136,10 @@ class AuditSession:
                     model=self.model,
                     budget=self.budget,
                     progress=progress,
+                    variant=self.prompt_variant,
                 )
                 prompt = build_prompt(
-                    SYSTEM_PROMPT,
+                    system_prompt(self.prompt_variant),
                     task,
                     turns,
                     max_context_tokens=self.budget.max_context_tokens,
@@ -162,22 +164,43 @@ class AuditSession:
                     stop_reason = gate
                     break
 
-                yield trace.write(
-                    "model_request",
-                    call=tracker.model_calls + 1,
-                    estimated_tokens=prompt.estimated_tokens,
-                    context_limit=self.budget.max_context_tokens,
-                    remaining_prompt_tokens=tracker.remaining_prompt_tokens(),
-                    remaining_wall_seconds=round(tracker.remaining_wall(), 3),
+                forced_tool = (
+                    "submit_findings"
+                    if self.prompt_variant == "v2"
+                    and tracker.tool_calls >= V2_MAX_INVESTIGATIVE_CALLS
+                    else None
                 )
+                request_event: dict[str, Any] = {
+                    "call": tracker.model_calls + 1,
+                    "estimated_tokens": prompt.estimated_tokens,
+                    "context_limit": self.budget.max_context_tokens,
+                    "remaining_prompt_tokens": tracker.remaining_prompt_tokens(),
+                    "remaining_wall_seconds": round(tracker.remaining_wall(), 3),
+                }
+                if forced_tool is not None:
+                    request_event["forced_tool"] = forced_tool
+                yield trace.write("model_request", **request_event)
 
                 call_started = self.clock()
                 try:
-                    response = self.client.complete(
-                        prompt.messages,
-                        TOOL_SCHEMAS,
-                        timeout=tracker.remaining_wall(),
-                    )
+                    if forced_tool is not None:
+                        forced_schemas = [
+                            schema
+                            for schema in TOOL_SCHEMAS
+                            if schema["function"]["name"] == forced_tool
+                        ]
+                        response = self.client.complete(
+                            prompt.messages,
+                            forced_schemas,
+                            timeout=tracker.remaining_wall(),
+                            tool_choice="required",
+                        )
+                    else:
+                        response = self.client.complete(
+                            prompt.messages,
+                            TOOL_SCHEMAS,
+                            timeout=tracker.remaining_wall(),
+                        )
                 except Exception as exc:
                     yield trace.write(
                         "model_error",
@@ -360,6 +383,7 @@ def run_audit(
     trace: TraceSink | None = None,
     clock: Callable[[], float] = time.monotonic,
     trace_id: str | None = None,
+    prompt_variant: str = "v1",
 ) -> AuditReport:
     session = AuditSession(
         snapshot=snapshot,
@@ -370,6 +394,7 @@ def run_audit(
         trace=trace,
         clock=clock,
         trace_id=trace_id or new_trace_id(),
+        prompt_variant=prompt_variant,
     )
     return session.run()
 

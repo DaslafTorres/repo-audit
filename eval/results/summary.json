@@ -1,27 +1,27 @@
 {
-  "generated_at": "2026-12-15T13:39:52+00:00",
+  "generated_at": "2026-12-31T02:55:29+00:00",
   "dataset_sha256": "fdcbb57582a985c61f8228d954661321f321444fa48ea0f425e712948846f4b7",
   "ground_truth_sha256": "972deeb5bba2437b23b083d5a7e40ed695bca9cf4554577d682d6dd5bffe91fe",
   "defects": 41,
   "arms": {
     "agent": {
       "runs": {
-        "total": 16,
-        "ok": 16,
+        "total": 30,
+        "ok": 30,
         "failed": 0,
-        "reported": 11,
-        "unreported": 5
+        "reported": 19,
+        "unreported": 11
       },
       "repos": {
-        "clean": 2,
-        "real": 2,
-        "seeded": 12
+        "clean": 5,
+        "real": 5,
+        "seeded": 20
       },
       "recall": {
-        "defects": 18,
-        "detected": 13,
-        "value": 0.7222,
-        "excluded_defects": 23,
+        "defects": 31,
+        "detected": 25,
+        "value": 0.8065,
+        "excluded_defects": 10,
         "missed": [
           {
             "id": "seed-01-missing_lock",
@@ -47,11 +47,16 @@
             "id": "seed-12-license_not_declared",
             "category": "license",
             "path": "LICENSE"
+          },
+          {
+            "id": "seed-18-ci_no_pr",
+            "category": "ci",
+            "path": ".github/workflows/ci.yml"
           }
         ],
         "anchor_adjusted": {
-          "detected": 17,
-          "value": 0.9444,
+          "detected": 29,
+          "value": 0.9355,
           "note": "post-hoc: counts defects whose finding the human adjudicated as the same defect cited on a different line"
         }
       },
@@ -66,12 +71,48 @@
           "error": null
         },
         {
+          "repo": "clean-04",
+          "kind": "clean",
+          "stop_reason": "prompt_tokens_exhausted",
+          "model_calls": 6,
+          "prompt_tokens": 10600,
+          "wall_seconds": 4.219,
+          "error": null
+        },
+        {
+          "repo": "clean-05",
+          "kind": "clean",
+          "stop_reason": "prompt_tokens_exhausted",
+          "model_calls": 6,
+          "prompt_tokens": 11088,
+          "wall_seconds": 7.734,
+          "error": null
+        },
+        {
           "repo": "real-02",
           "kind": "real",
           "stop_reason": "max_model_calls",
           "model_calls": 4,
           "prompt_tokens": 6944,
           "wall_seconds": 6.359,
+          "error": null
+        },
+        {
+          "repo": "real-04",
+          "kind": "real",
+          "stop_reason": "prompt_tokens_exhausted",
+          "model_calls": 6,
+          "prompt_tokens": 10613,
+          "wall_seconds": 21.593,
+          "error": null
+        },
+        {
+          "repo": "real-05",
+          "kind": "real",
+          "stop_reason": "prompt_tokens_exhausted",
+          "model_calls": 6,
+          "prompt_tokens": 11046,
+          "wall_seconds": 14.671,
           "error": null
         },
         {
@@ -100,38 +141,56 @@
           "prompt_tokens": 11692,
           "wall_seconds": 6.062,
           "error": null
+        },
+        {
+          "repo": "seed-13",
+          "kind": "seeded",
+          "stop_reason": "completed",
+          "model_calls": 4,
+          "prompt_tokens": 5572,
+          "wall_seconds": 3.813,
+          "error": null
+        },
+        {
+          "repo": "seed-14",
+          "kind": "seeded",
+          "stop_reason": "prompt_tokens_exhausted",
+          "model_calls": 8,
+          "prompt_tokens": 11448,
+          "wall_seconds": 44.453,
+          "error": null
         }
       ],
       "findings": {
-        "accepted": 22,
-        "on_seeded": 18,
-        "matched": 14,
-        "duplicates": 1,
+        "accepted": 37,
+        "on_seeded": 31,
+        "matched": 27,
+        "duplicates": 2,
         "unmatched": 4,
-        "category_matches": 13,
-        "category_rate": 0.9286
+        "category_matches": 25,
+        "category_rate": 0.9259
       },
       "precision": {
         "applicable": true,
-        "adjudicable": 8,
-        "true_positives": 22,
+        "adjudicable": 10,
+        "true_positives": 37,
         "false_positives": 0,
         "uncertain": 0,
         "unlabelled": 0,
         "value": 1.0
       },
       "rejection": {
-        "submitted": 22,
+        "submitted": 37,
         "rejected": 0,
         "rate": 0.0
       },
       "cost": {
-        "model_calls": 86,
-        "prompt_tokens": 128316,
+        "model_calls": 156,
+        "prompt_tokens": 237891,
         "wall_seconds": {
-          "total": 101.52,
-          "p50": 6.21,
-          "p95": 9.51
+          "total": 229.62,
+          "p50": 5.84,
+          "p95": 18.48
         },
         "calls": {
           "p50": 5.0,
@@ -139,54 +198,61 @@
           "max": 8
         },
         "tokens": {
-          "p50": 7735.5,
-          "p95": 11634.25,
+          "p50": 7490.0,
+          "p95": 11539.85,
           "max": 11692
         }
       },
       "stop_reasons": {
-        "completed": 11,
+        "completed": 20,
         "max_model_calls": 1,
-        "prompt_tokens_exhausted": 4
+        "prompt_tokens_exhausted": 9
       },
       "errors": [],
       "rows_by_category": {
         "secrets": {
-          "defects": 3,
-          "detected": 3,
+          "defects": 5,
+          "detected": 5,
           "kinds": [
             "secret_openai",
             "secret_github",
-            "private_key"
+            "private_key",
+            "secret_openai",
+            "secret_github"
           ],
           "recall": 1.0
         },
         "lockfile": {
-          "defects": 3,
-          "detected": 1,
+          "defects": 4,
+          "detected": 2,
           "kinds": [
+            "missing_lock",
             "missing_lock",
             "missing_lock",
             "missing_lock"
           ],
-          "recall": 0.3333
+          "recall": 0.5
         },
         "hygiene": {
-          "defects": 3,
-          "detected": 2,
+          "defects": 4,
+          "detected": 3,
           "kinds": [
             "env_committed",
             "missing_gitignore",
-            "env_not_ignored"
+            "env_not_ignored",
+            "env_committed"
           ],
-          "recall": 0.6667
+          "recall": 0.75
         },
         "docker": {
-          "defects": 2,
-          "detected": 2,
+          "defects": 5,
+          "detected": 5,
           "kinds": [
             "docker_unpinned",
-            "docker_no_dockerignore"
+            "docker_no_dockerignore",
+            "docker_unpinned",
+            "docker_copy_all",
+            "docker_root"
           ],
           "recall": 1.0
         },
@@ -201,22 +267,35 @@
           "recall": 0.6667
         },
         "dependencies": {
-          "defects": 2,
-          "detected": 2,
+          "defects": 4,
+          "detected": 4,
           "kinds": [
             "unpinned_requirement",
+            "unbounded_dependency",
+            "git_dependency",
             "unbounded_dependency"
           ],
           "recall": 1.0
         },
         "ci": {
-          "defects": 2,
-          "detected": 1,
+          "defects": 5,
+          "detected": 3,
           "kinds": [
             "ci_unpinned",
+            "ci_no_pr",
+            "ci_outdated",
+            "pull_request_target",
             "ci_no_pr"
           ],
-          "recall": 0.5
+          "recall": 0.6
+        },
+        "tests": {
+          "defects": 1,
+          "detected": 1,
+          "kinds": [
+            "low_ratio"
+          ],
+          "recall": 1.0
         }
       }
     },

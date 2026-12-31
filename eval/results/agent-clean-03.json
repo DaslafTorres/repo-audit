@@ -1,0 +1,76 @@
+{
+  "arm": "agent",
+  "repo": "clean-03",
+  "kind": "clean",
+  "source": "https://github.com/psf/cachecontrol",
+  "commit": "f713a579a4ea60f3acdc9efaf4f0940a8ec53ca7",
+  "files": 57,
+  "dataset_sha256": "fdcbb57582a985c61f8228d954661321f321444fa48ea0f425e712948846f4b7",
+  "ground_truth_sha256": "972deeb5bba2437b23b083d5a7e40ed695bca9cf4554577d682d6dd5bffe91fe",
+  "harness": {
+    "version": "day5-v1",
+    "model": "openai/gpt-oss-120b",
+    "max_completion_tokens": 2048,
+    "max_retries": 2,
+    "max_model_calls": 10,
+    "pause_seconds": 65
+  },
+  "trace": "runs/bench/clean-03-da7d2995dc.jsonl",
+  "ok": true,
+  "error": null,
+  "report": {
+    "trace_id": "da7d2995dc",
+    "mode": "live",
+    "source": "https://github.com/psf/cachecontrol",
+    "commit": "f713a579a4ea60f3acdc9efaf4f0940a8ec53ca7",
+    "files": 57,
+    "model": "openai/gpt-oss-120b",
+    "stop_reason": "completed",
+    "partial": false,
+    "findings": [
+      {
+        "category": "hygiene",
+        "severity": "medium",
+        "title": "Environment file not ignored in .gitignore",
+        "path": ".gitignore",
+        "line_start": 1,
+        "line_end": 19,
+        "snippet": "# SPDX-FileCopyrightText: 2015 Eric Larson\n#\n# SPDX-License-Identifier: Apache-2.0\n\n.DS_Store\n*.pyc\n*.pyo\n*.egg-info/*\ndist\nbin\nlib\nlib64\ninclude\n.Python\ndocs/_build\nbuild/\n.tox\n.venv\nweb_cache",
+        "recommendation": "Add a rule to ignore .env files, e.g., add a line `.env` to the .gitignore to prevent accidental committing of local secrets."
+      }
+    ],
+    "rejected": [],
+    "submitted": 1,
+    "rejected_rate": 0.0,
+    "budget": {
+      "model_calls": 3,
+      "tool_calls": 3,
+      "prompt_tokens": 4107,
+      "context_peak_tokens": 1464,
+      "wall_seconds": 4.031,
+      "max_model_calls": 10,
+      "max_tool_calls": 8,
+      "max_prompt_tokens": 12000,
+      "max_context_tokens": 1800,
+      "max_wall_seconds": 120
+    },
+    "scan": {
+      "candidates": 1,
+      "checks_passed": 16,
+      "checks_total": 17,
+      "by_severity": {
+        "critical": 0,
+        "high": 0,
+        "medium": 1,
+        "low": 0,
+        "info": 0
+      }
+    },
+    "summary": "Audit complete with 1 validated finding(s).",
+    "duration_seconds": 3.687,
+    "trace_path": "C:\\Users\\Graphics\\Desktop\\repo-audit\\runs\\bench\\clean-03-da7d2995dc.jsonl"
+  },
+  "model_calls": 3,
+  "prompt_tokens": 4107,
+  "wall_seconds": 3.687
+}

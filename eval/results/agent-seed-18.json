@@ -1,0 +1,76 @@
+{
+  "arm": "agent",
+  "repo": "seed-18",
+  "kind": "seeded",
+  "source": "eval/_generated/seed-18",
+  "commit": "ecf2aac6c89d3796956687d796933ffe99dabdba",
+  "files": 12,
+  "dataset_sha256": "fdcbb57582a985c61f8228d954661321f321444fa48ea0f425e712948846f4b7",
+  "ground_truth_sha256": "972deeb5bba2437b23b083d5a7e40ed695bca9cf4554577d682d6dd5bffe91fe",
+  "harness": {
+    "version": "day5-v1",
+    "model": "openai/gpt-oss-120b",
+    "max_completion_tokens": 2048,
+    "max_retries": 2,
+    "max_model_calls": 10,
+    "pause_seconds": 65
+  },
+  "trace": "runs/bench/seed-18-7b206ef882.jsonl",
+  "ok": true,
+  "error": null,
+  "report": {
+    "trace_id": "7b206ef882",
+    "mode": "live",
+    "source": "eval/_generated/seed-18",
+    "commit": "ecf2aac6c89d3796956687d796933ffe99dabdba",
+    "files": 12,
+    "model": "openai/gpt-oss-120b",
+    "stop_reason": "completed",
+    "partial": false,
+    "findings": [
+      {
+        "category": "ci",
+        "severity": "high",
+        "title": "Workflow uses pull_request_target exposing secrets to fork PRs",
+        "path": ".github/workflows/ci.yml",
+        "line_start": 6,
+        "line_end": 6,
+        "snippet": "  pull_request_target:",
+        "recommendation": "Replace pull_request_target with pull_request and ensure that secrets are not exposed to untrusted fork code, or add explicit checks to prevent secret leakage."
+      }
+    ],
+    "rejected": [],
+    "submitted": 1,
+    "rejected_rate": 0.0,
+    "budget": {
+      "model_calls": 4,
+      "tool_calls": 4,
+      "prompt_tokens": 5540,
+      "context_peak_tokens": 1524,
+      "wall_seconds": 2.828,
+      "max_model_calls": 10,
+      "max_tool_calls": 8,
+      "max_prompt_tokens": 12000,
+      "max_context_tokens": 1800,
+      "max_wall_seconds": 120
+    },
+    "scan": {
+      "candidates": 2,
+      "checks_passed": 19,
+      "checks_total": 20,
+      "by_severity": {
+        "critical": 0,
+        "high": 1,
+        "medium": 0,
+        "low": 1,
+        "info": 0
+      }
+    },
+    "summary": "Audit complete with 1 validated finding(s).",
+    "duration_seconds": 2.516,
+    "trace_path": "C:\\Users\\Graphics\\Desktop\\repo-audit\\runs\\bench\\seed-18-7b206ef882.jsonl"
+  },
+  "model_calls": 4,
+  "prompt_tokens": 5540,
+  "wall_seconds": 2.516
+}

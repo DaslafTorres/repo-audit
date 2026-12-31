@@ -21,6 +21,18 @@ DECISIONS: dict[str, tuple[str, str, str]] = {
         "itsdangerous ships a .gitignore that never mentions .env; same issue "
         "the scanner reports as hygiene.env_not_ignored",
     ),
+    "clean-03|.gitignore|1|19|hygiene": (
+        "tp",
+        "",
+        "cachecontrol ships a .gitignore that never mentions .env; same issue "
+        "the scanner reports as hygiene.env_not_ignored",
+    ),
+    "real-03|.gitignore|1|9|hygiene": (
+        "tp",
+        "",
+        "click ships a .gitignore that never mentions .env; same issue the "
+        "scanner reports as hygiene.env_not_ignored",
+    ),
     "real-01|Dockerfile|3|3|docker": (
         "tp",
         "",

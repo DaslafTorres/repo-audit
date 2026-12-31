@@ -38,8 +38,16 @@ class ScriptedClient:
         tools: list[dict[str, Any]],
         *,
         timeout: float,
+        tool_choice: str | dict[str, Any] = "auto",
     ) -> ModelResponse:
-        self.calls.append({"messages": messages, "tools": tools, "timeout": timeout})
+        self.calls.append(
+            {
+                "messages": messages,
+                "tools": tools,
+                "timeout": timeout,
+                "tool_choice": tool_choice,
+            }
+        )
         if self.clock is not None and self.advance:
             self.clock.advance(self.advance)
         if not self.responses:

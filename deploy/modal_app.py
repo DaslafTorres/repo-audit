@@ -33,6 +33,7 @@ volume = modal.Volume.from_name(VOLUME_NAME, create_if_missing=True)
 
 WEB_IMAGE = (
     modal.Image.debian_slim(python_version="3.12")
+    .apt_install("git", "ca-certificates")
     .pip_install(
         "fastapi>=0.115",
         "uvicorn[standard]>=0.30",
@@ -62,6 +63,46 @@ if (ROOT / "traces").is_dir():
     WEB_IMAGE = WEB_IMAGE.add_local_dir(str(ROOT / "traces"), remote_path="/root/traces")
 
 
+def _with_volume_sync(fastapi_app):
+    """Reload the Volume before DB-backed API calls and commit after them.
+
+    Modal Volumes are mounted from a snapshot: without ``reload()`` a warm
+    container never sees invitation codes minted or revoked by the admin
+    script in another container. Writes from the web container are committed
+    after each request (including after an SSE stream ends) so the next reload
+    cannot drop them.
+    """
+
+    from starlette.responses import StreamingResponse
+
+    def needs_db(path: str) -> bool:
+        return path.startswith("/api/") and not path.startswith(("/api/traces", "/api/config"))
+
+    @fastapi_app.middleware("http")
+    async def sync_volume(request, call_next):
+        reload_db = needs_db(request.url.path)
+        if reload_db:
+            volume.reload()
+        response = await call_next(request)
+        if reload_db:
+            if isinstance(response, StreamingResponse):
+                original = response.body_iterator
+
+                async def stream():
+                    try:
+                        async for chunk in original:
+                            yield chunk
+                    finally:
+                        volume.commit()
+
+                response.body_iterator = stream()
+            else:
+                volume.commit()
+        return response
+
+    return fastapi_app
+
+
 @app.function(
     image=WEB_IMAGE,
     volumes={MOUNT: volume},
@@ -75,4 +116,4 @@ if (ROOT / "traces").is_dir():
 def web():
     from repo_audit.main import app as fastapi_app
 
-    return fastapi_app
+    return _with_volume_sync(fastapi_app)

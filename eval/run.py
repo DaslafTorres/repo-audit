@@ -50,6 +50,7 @@ TRUTH = EVAL / "ground_truth.json"
 # Every result records the harness that produced it. If the harness changes
 # mid-benchmark the numbers stop being comparable, and the file says so.
 HARNESS_VERSION = "day5-v1"
+HARNESS_VERSIONS = {"v1": HARNESS_VERSION, "v2": "day6-v2"}
 COMPLETION_TOKENS = 2048
 MAX_RETRIES = 2
 
@@ -96,8 +97,13 @@ def _commit(snapshot: Snapshot) -> str | None:
     return None
 
 
-def _result_path(repo_id: str, arm: str) -> Path:
-    return RESULTS / f"{arm}-{repo_id}.json"
+def _results_dir(prompt_variant: str) -> Path:
+    # v2 is a separate experiment and never overwrites or feeds v1 metrics.
+    return RESULTS / "v2" if prompt_variant == "v2" else RESULTS
+
+
+def _result_path(repo_id: str, arm: str, prompt_variant: str = "v1") -> Path:
+    return _results_dir(prompt_variant) / f"{arm}-{repo_id}.json"
 
 
 def _write(path: Path, payload: dict[str, Any]) -> None:
@@ -107,10 +113,16 @@ def _write(path: Path, payload: dict[str, Any]) -> None:
     temporary.replace(path)
 
 
-def _already_done(repo_id: str, arm: str, dataset_sha: str, force: bool) -> bool:
+def _already_done(
+    repo_id: str,
+    arm: str,
+    dataset_sha: str,
+    force: bool,
+    prompt_variant: str = "v1",
+) -> bool:
     if force:
         return False
-    path = _result_path(repo_id, arm)
+    path = _result_path(repo_id, arm, prompt_variant)
     if not path.exists():
         return False
     try:
@@ -130,9 +142,15 @@ def _open_repo(repo: dict[str, Any]) -> tuple[Snapshot, str, Path | None]:
     return cloned.snapshot, repo["url"], cloned.directory
 
 
-def _harness_block(*, model: str, max_calls: int, pause_seconds: int) -> dict[str, Any]:
+def _harness_block(
+    *,
+    model: str,
+    max_calls: int,
+    pause_seconds: int,
+    version: str = HARNESS_VERSION,
+) -> dict[str, Any]:
     return {
-        "version": HARNESS_VERSION,
+        "version": version,
         "model": model,
         "max_completion_tokens": COMPLETION_TOKENS,
         "max_retries": MAX_RETRIES,
@@ -190,9 +208,11 @@ def _agent_record(
     client: GroqClient,
     max_calls: int,
     harness: dict[str, Any],
+    prompt_variant: str = "v1",
 ) -> dict[str, Any]:
     trace_id = new_trace_id()
-    trace_path = TRACES / f"{repo['id']}-{trace_id}.jsonl"
+    trace_dir = TRACES / "v2" if prompt_variant == "v2" else TRACES
+    trace_path = trace_dir / f"{repo['id']}-{trace_id}.jsonl"
     trace = JsonlTrace(trace_path)
     session = AuditSession(
         snapshot=snapshot,
@@ -201,6 +221,7 @@ def _agent_record(
         budget=Budget(max_model_calls=max_calls),
         trace=trace,
         trace_id=trace_id,
+        prompt_variant=prompt_variant,
     )
     base = {
         "arm": "agent",
@@ -212,6 +233,7 @@ def _agent_record(
         "dataset_sha256": dataset_sha,
         "ground_truth_sha256": truth_sha,
         "harness": harness,
+        "prompt_variant": prompt_variant,
         "trace": str(trace_path.relative_to(ROOT)).replace("\\", "/"),
     }
     try:
@@ -248,6 +270,12 @@ def main(argv: list[str] | None = None) -> int:
         help="minimum seconds between agent audits (tokens-per-minute pacing)",
     )
     parser.add_argument("--force", action="store_true")
+    parser.add_argument(
+        "--prompt-variant",
+        choices=("v1", "v2"),
+        default="v1",
+        help="v1 is the frozen benchmark; v2 is a separate labelled tuning run",
+    )
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv)
 
@@ -268,7 +296,13 @@ def main(argv: list[str] | None = None) -> int:
     pending = [
         repo
         for repo in repo_list
-        if not _already_done(repo["id"], args.arm, dataset_sha, args.force)
+        if not _already_done(
+            repo["id"],
+            args.arm,
+            dataset_sha,
+            args.force,
+            prompt_variant=args.prompt_variant,
+        )
     ]
     skipped = len(repo_list) - len(pending)
     print(
@@ -293,11 +327,12 @@ def main(argv: list[str] | None = None) -> int:
             max_retries=MAX_RETRIES,
         )
         used = 0
-        for path in RESULTS.glob("*.json"):
+        results_dir = _results_dir(args.prompt_variant)
+        for path in results_dir.glob("*.json") if results_dir.is_dir() else []:
             record = json.loads(path.read_text(encoding="utf-8"))
             if record.get("arm") == "agent":
                 used += int(record.get("model_calls") or 0)
-        print(f"model calls already used by this arm: {used}/{args.max_calls}")
+        print(f"model calls already used by {args.prompt_variant} arm: {used}/{args.max_calls}")
     else:
         client = None
         used = 0
@@ -344,7 +379,9 @@ def main(argv: list[str] | None = None) -> int:
                         model=DEFAULT_MODEL,
                         max_calls=budget,
                         pause_seconds=args.pause_seconds,
+                        version=HARNESS_VERSIONS[args.prompt_variant],
                     ),
+                    prompt_variant=args.prompt_variant,
                 )
                 calls = int(record.get("model_calls") or 0)
                 used += calls
@@ -369,7 +406,7 @@ def main(argv: list[str] | None = None) -> int:
             if directory is not None:
                 remove_tree(directory)
 
-        _write(_result_path(repo["id"], args.arm), record)
+        _write(_result_path(repo["id"], args.arm, args.prompt_variant), record)
         print(line)
         if client is not None and failed:
             print("stopping: the audit ended in model_error; rerun later to resume")
@@ -388,7 +425,11 @@ def main(argv: list[str] | None = None) -> int:
             "max_calls": args.max_calls,
             "totals": totals,
         }
-        _write(RESULTS / "sessions" / f"{session['finished_at']}-{args.arm}.json", session)
+        suffix = "-v2" if args.prompt_variant == "v2" else ""
+        _write(
+            RESULTS / "sessions" / f"{session['finished_at']}-{args.arm}{suffix}.json",
+            session,
+        )
     return 0
 
 

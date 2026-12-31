@@ -51,6 +51,34 @@ Rules:
    If nothing is real, reply with a short summary and no tool calls instead.
 """
 
+# v2 tuning experiment (day 6): the v1 failure mode was spending the whole
+# prompt-token budget on read/search calls and never calling submit_findings.
+# v2 surfaces the scanners' verified snippets in the digest so the agent can
+# report them without re-reading, caps investigation at three tool calls, and
+# then offers only submit_findings. It is used only when a caller asks for it,
+# so v1 remains the default and its recorded results stay reproducible.
+V2_MAX_INVESTIGATIVE_CALLS = 3
+
+SYSTEM_PROMPT_V2 = f"""\
+{SYSTEM_PROMPT}
+8. v2 reporting budget: each model call costs roughly 1,500-1,900 prompt
+   tokens and the total budget is {MAX_PROMPT_TOKENS}. Scanner candidates now
+   include their verified snippet, so you may cite it directly. Make at most
+   {V2_MAX_INVESTIGATIVE_CALLS} investigative tool calls (read_file, search,
+   list_tree, file_metadata); after that the loop offers only submit_findings.
+   Call submit_findings with every finding you have confirmed, even if some
+   candidates remain unverified. Never spend the last tokens on another read.
+   If nothing is confirmed, submit an empty list or reply with a short summary.
+"""
+
+
+def system_prompt(variant: str = "v1") -> str:
+    if variant == "v1":
+        return SYSTEM_PROMPT
+    if variant == "v2":
+        return SYSTEM_PROMPT_V2
+    raise ValueError(f"unknown prompt variant: {variant}")
+
 
 def estimate_text_tokens(text: str) -> int:
     """Conservative chars/4 estimate; the API usage is the final authority."""
@@ -90,6 +118,7 @@ def build_task(
     model: str,
     budget: Budget | None = None,
     progress: str | None = None,
+    variant: str = "v1",
 ) -> str:
     """Build the user message: rules first, then the digest that can be trimmed."""
     budget = budget or Budget()
@@ -120,6 +149,8 @@ def build_task(
             )
             if index < MAX_CANDIDATE_DETAILS:
                 line += f" · why: {_trim(candidate.why, 140)}"
+                if variant == "v2":
+                    line += f" · snippet: {candidate.snippet}"
             lines.append(line)
         omitted = len(scan.candidates) - len(candidates)
         if omitted > 0:
@@ -147,6 +178,17 @@ def build_task(
             "does not match is rejected.",
         ]
     )
+    if variant == "v2":
+        lines.extend(
+            [
+                "",
+                "v2 reminder: make at most two investigative tool calls, then call",
+                f"submit_findings on your next turn. After "
+                f"{V2_MAX_INVESTIGATIVE_CALLS} investigative calls the loop offers only",
+                "submit_findings. Report what you have confirmed, using the verified",
+                "candidate snippets, instead of exhausting the prompt-token budget.",
+            ]
+        )
     return "\n".join(lines)
 
 

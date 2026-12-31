@@ -1,0 +1,86 @@
+{
+  "arm": "agent",
+  "repo": "seed-15",
+  "kind": "seeded",
+  "source": "eval/_generated/seed-15",
+  "commit": "9e88da5f046d578ef410c36b018df151e1de6d98",
+  "files": 12,
+  "dataset_sha256": "fdcbb57582a985c61f8228d954661321f321444fa48ea0f425e712948846f4b7",
+  "ground_truth_sha256": "972deeb5bba2437b23b083d5a7e40ed695bca9cf4554577d682d6dd5bffe91fe",
+  "harness": {
+    "version": "day5-v1",
+    "model": "openai/gpt-oss-120b",
+    "max_completion_tokens": 2048,
+    "max_retries": 2,
+    "max_model_calls": 10,
+    "pause_seconds": 65
+  },
+  "trace": "runs/bench/seed-15-42830f1808.jsonl",
+  "ok": true,
+  "error": null,
+  "report": {
+    "trace_id": "42830f1808",
+    "mode": "live",
+    "source": "eval/_generated/seed-15",
+    "commit": "9e88da5f046d578ef410c36b018df151e1de6d98",
+    "files": 12,
+    "model": "openai/gpt-oss-120b",
+    "stop_reason": "completed",
+    "partial": false,
+    "findings": [
+      {
+        "category": "secrets",
+        "severity": "critical",
+        "title": "Exposed OpenAI API key",
+        "path": "src/app/config.py",
+        "line_start": 4,
+        "line_end": 4,
+        "snippet": "OPENAI_API_KEY = \"[REDACTED]\"",
+        "recommendation": "Rotate the exposed API key immediately, remove it from the repository, and load the key from a secure environment variable or secret management system."
+      },
+      {
+        "category": "dependencies",
+        "severity": "medium",
+        "title": "Unpinned URL dependency",
+        "path": "pyproject.toml",
+        "line_start": 10,
+        "line_end": 10,
+        "snippet": "    \"lib @ https://example.com/lib-1.0.0-py3-none-any.whl\",",
+        "recommendation": "Replace the direct URL dependency with a version‑pinned package specification from a trusted index to ensure reproducible builds and avoid supply‑chain risks."
+      }
+    ],
+    "rejected": [],
+    "submitted": 2,
+    "rejected_rate": 0.0,
+    "budget": {
+      "model_calls": 4,
+      "tool_calls": 4,
+      "prompt_tokens": 5742,
+      "context_peak_tokens": 1569,
+      "wall_seconds": 4.109,
+      "max_model_calls": 10,
+      "max_tool_calls": 8,
+      "max_prompt_tokens": 12000,
+      "max_context_tokens": 1800,
+      "max_wall_seconds": 120
+    },
+    "scan": {
+      "candidates": 2,
+      "checks_passed": 19,
+      "checks_total": 20,
+      "by_severity": {
+        "critical": 1,
+        "high": 0,
+        "medium": 1,
+        "low": 0,
+        "info": 0
+      }
+    },
+    "summary": "Audit complete with 2 validated finding(s).",
+    "duration_seconds": 3.703,
+    "trace_path": "C:\\Users\\Graphics\\Desktop\\repo-audit\\runs\\bench\\seed-15-42830f1808.jsonl"
+  },
+  "model_calls": 4,
+  "prompt_tokens": 5742,
+  "wall_seconds": 3.703
+}

@@ -163,22 +163,10 @@ def main(argv: list[str] | None = None) -> int:
     return 2
 
 
-def _build_modal_app():
-    """Optional Modal wrapper so production codes are minted next to the volume.
-
-    The module is not part of the package or the web image. ``modal run
-    scripts/invites.py -- create`` mounts this file only for that invocation and
-    copies ``src/`` into an admin image, so the running web app still cannot
-    create invitations.
-    """
-    try:
-        import modal
-    except ImportError:
-        return None
-
+def _modal_image(modal_module):
     root = Path(__file__).resolve().parents[1]
     image = (
-        modal.Image.debian_slim(python_version="3.12")
+        modal_module.Image.debian_slim(python_version="3.12")
         .pip_install("pydantic>=2.7")
         .env({"PYTHONPATH": "/root/src", "AUDIT_DB_PATH": "/data/audit.db"})
     )
@@ -186,21 +174,34 @@ def _build_modal_app():
     # absent; attach the source tree only when running from the local repo.
     if (root / "src").is_dir():
         image = image.add_local_dir(str(root / "src"), remote_path="/root/src")
-    volume = modal.Volume.from_name("repo-audit-data", create_if_missing=True)
+    return image
+
+
+# Optional Modal wrapper so production codes are minted next to the volume.
+# The module is not part of the package or the web image. ``modal run
+# scripts/invites.py -- create`` mounts this file only for that invocation and
+# copies ``src/`` into an admin image, so the running web app still cannot
+# create invitations. The decorated functions must stay at module scope: Modal
+# rejects nested functions unless they are serialized, and ``local_entrypoint``
+# does not support serialization.
+try:
+    import modal
+except ImportError:  # local CLI use without the optional admin dependency
+    modal = None
+
+if modal is not None:
+    _volume = modal.Volume.from_name("repo-audit-data", create_if_missing=True)
     app = modal.App("repo-audit-admin")
 
-    @app.function(image=image, volumes={"/data": volume}, timeout=300)
+    @app.function(image=_modal_image(modal), volumes={"/data": _volume}, timeout=300)
     def run(argv: list[str]) -> int:
         return main(argv)
 
     @app.local_entrypoint()
-    def cli() -> None:
-        raise SystemExit(run.remote(sys.argv[1:]))
-
-    return app
-
-
-app = _build_modal_app()
+    def cli(*argv: str) -> None:
+        raise SystemExit(run.remote(list(argv)))
+else:
+    app = None
 
 
 if __name__ == "__main__":

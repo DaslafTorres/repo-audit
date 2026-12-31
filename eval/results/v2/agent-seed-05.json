@@ -1,0 +1,67 @@
+{
+  "arm": "agent",
+  "repo": "seed-05",
+  "kind": "seeded",
+  "source": "eval/_generated/seed-05",
+  "commit": "c6d260090d6b7a17f93622d74fe99e8ecde99225",
+  "files": 11,
+  "dataset_sha256": "fdcbb57582a985c61f8228d954661321f321444fa48ea0f425e712948846f4b7",
+  "ground_truth_sha256": "972deeb5bba2437b23b083d5a7e40ed695bca9cf4554577d682d6dd5bffe91fe",
+  "harness": {
+    "version": "day6-v2",
+    "model": "openai/gpt-oss-120b",
+    "max_completion_tokens": 2048,
+    "max_retries": 2,
+    "max_model_calls": 4,
+    "pause_seconds": 65
+  },
+  "prompt_variant": "v2",
+  "trace": "runs/bench/v2/seed-05-8e21f94080.jsonl",
+  "ok": false,
+  "error": "model_error",
+  "report": {
+    "trace_id": "8e21f94080",
+    "mode": "live",
+    "source": "eval/_generated/seed-05",
+    "commit": "c6d260090d6b7a17f93622d74fe99e8ecde99225",
+    "files": 11,
+    "model": "openai/gpt-oss-120b",
+    "stop_reason": "model_error",
+    "partial": true,
+    "findings": [],
+    "rejected": [],
+    "submitted": 0,
+    "rejected_rate": 0.0,
+    "budget": {
+      "model_calls": 3,
+      "tool_calls": 3,
+      "prompt_tokens": 4609,
+      "context_peak_tokens": 1621,
+      "wall_seconds": 2.844,
+      "max_model_calls": 4,
+      "max_tool_calls": 8,
+      "max_prompt_tokens": 12000,
+      "max_context_tokens": 1800,
+      "max_wall_seconds": 120
+    },
+    "scan": {
+      "candidates": 2,
+      "checks_passed": 18,
+      "checks_total": 20,
+      "by_severity": {
+        "critical": 0,
+        "high": 1,
+        "medium": 0,
+        "low": 1,
+        "info": 0
+      }
+    },
+    "summary": "Partial report: the run stopped because of model_error.",
+    "duration_seconds": 2.516,
+    "trace_path": "C:\\Users\\Graphics\\Desktop\\repo-audit\\runs\\bench\\v2\\seed-05-8e21f94080.jsonl"
+  },
+  "model_calls": 3,
+  "prompt_tokens": 4609,
+  "wall_seconds": 2.516,
+  "note": "Final day-6 v2 attempt: prompt v2 with verified candidate snippets and a loop cap of three investigative calls; at the cap only submit_findings was offered with tool_choice='required'. The provider returned HTTP 400 because the model tried to call search, which was not in the offered tools. Not a usable v2 measurement."
+}

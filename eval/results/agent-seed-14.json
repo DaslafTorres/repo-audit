@@ -1,0 +1,65 @@
+{
+  "arm": "agent",
+  "repo": "seed-14",
+  "kind": "seeded",
+  "source": "eval/_generated/seed-14",
+  "commit": "e496b63a0ccd34963a287cb9e3115c0204d2bd3f",
+  "files": 13,
+  "dataset_sha256": "fdcbb57582a985c61f8228d954661321f321444fa48ea0f425e712948846f4b7",
+  "ground_truth_sha256": "972deeb5bba2437b23b083d5a7e40ed695bca9cf4554577d682d6dd5bffe91fe",
+  "harness": {
+    "version": "day5-v1",
+    "model": "openai/gpt-oss-120b",
+    "max_completion_tokens": 2048,
+    "max_retries": 2,
+    "max_model_calls": 10,
+    "pause_seconds": 0
+  },
+  "trace": "runs/bench/seed-14-e4f9e02068.jsonl",
+  "ok": true,
+  "error": null,
+  "report": {
+    "trace_id": "e4f9e02068",
+    "mode": "live",
+    "source": "eval/_generated/seed-14",
+    "commit": "e496b63a0ccd34963a287cb9e3115c0204d2bd3f",
+    "files": 13,
+    "model": "openai/gpt-oss-120b",
+    "stop_reason": "prompt_tokens_exhausted",
+    "partial": true,
+    "findings": [],
+    "rejected": [],
+    "submitted": 0,
+    "rejected_rate": 0.0,
+    "budget": {
+      "model_calls": 8,
+      "tool_calls": 8,
+      "prompt_tokens": 11448,
+      "context_peak_tokens": 1514,
+      "wall_seconds": 44.781,
+      "max_model_calls": 10,
+      "max_tool_calls": 8,
+      "max_prompt_tokens": 12000,
+      "max_context_tokens": 1800,
+      "max_wall_seconds": 120
+    },
+    "scan": {
+      "candidates": 2,
+      "checks_passed": 19,
+      "checks_total": 20,
+      "by_severity": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 2,
+        "info": 0
+      }
+    },
+    "summary": "Partial report: the run stopped because of prompt_tokens_exhausted.",
+    "duration_seconds": 44.453,
+    "trace_path": "C:\\Users\\Graphics\\Desktop\\repo-audit\\runs\\bench\\seed-14-e4f9e02068.jsonl"
+  },
+  "model_calls": 8,
+  "prompt_tokens": 11448,
+  "wall_seconds": 44.453
+}
