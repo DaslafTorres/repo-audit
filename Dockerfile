@@ -16,7 +16,7 @@ ENV AUDIT_DB_PATH=/app/data/audit.db \
     TRACE_DIR=/app/runs \
     CURATED_TRACE_DIR=/app/traces
 
-COPY pyproject.toml uv.lock ./
+COPY pyproject.toml uv.lock README.md ./
 COPY src ./src
 COPY traces ./traces
 
