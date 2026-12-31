@@ -11,7 +11,7 @@ with verifiable evidence, hard budgets and a full trace.
 This is the same principle as a citation contract in a RAG system, applied to code
 review: the model may not assert anything it cannot point at.
 
-**Status:** day 6 of 7 — the v1 benchmark is measured on 30 repositories, the prompt-injection test is published, and the [public deployment on Modal](https://daslaftorresarteaga--repo-audit-web.us-east.modal.run) is live. The case study and portfolio cards are next.
+**Status:** day 7 of 7 — the v1 benchmark is measured on 30 repositories, the prompt-injection test is published, and the [public deployment on Modal](https://daslaftorresarteaga--repo-audit-web.us-east.modal.run) is live. The case study and portfolio cards are complete and deployed at https://daslaftorres.github.io.
 
 ![Recorded replay of repo-audit against the public Modal deployment](docs/demo.gif)
 
